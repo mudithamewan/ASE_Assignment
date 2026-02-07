@@ -147,19 +147,19 @@
         <div style="border-bottom:1px solid #f69323; margin-top:20px; padding-bottom:5px; "> {{$ARR['WAREHOUSE']->mw_name}} - {{$ARR['WAREHOUSE']->mw_address}} </div>
 
         @php
-        $groupedItems = collect($ARR['ORDER_ITEM'])->groupBy('grades');
+        $groupedItems = collect($ARR['ORDER_ITEM'])->groupBy('levels');
         @endphp
 
-        @foreach($groupedItems as $grade => $items)
+        @foreach($groupedItems as $level => $items)
 
-        <div class="section-title">{{ strtoupper($grade) }}</div>
+        <div class="section-title">{{ strtoupper($level) }}</div>
 
         <div class="tbl">
             <table>
                 <thead>
                     <tr style="background:#cac8e3;">
                         <th width="40%">Product</th>
-                        <th width="14%">ISBN</th>
+                        <th width="14%">SKU</th>
                         <th width="13.5%" style="text-align:center;">Qty</th>
                         <th width="13.5%" style="text-align:center;">Rate</th>
                         <th width="13.5%" style="text-align:center;">Total</th>

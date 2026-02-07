@@ -1,15 +1,15 @@
-<form id="GRADE_EDIT_FORM">
+<form id="PRODUCT_TYPE_EDIT_FORM">
     @csrf
-    <input type="hidden" name="MG_ID" id="MG_ID" value="{{$GRADE_DETAILS->mg_id}}">
+    <input type="hidden" name="MPT_ID" id="MPT_ID" value="{{$PRODUCT_TYPE_DETAILS->mpt_id}}">
     <div class="row">
         <div class="col-lg-6 mt-2">
-            <label for="">GRADE <span class="text-danger">*</span></label>
-            <input type="text" name="NAME" id="NAME" value="{{$GRADE_DETAILS->mg_name}}" class="form-control" required>
+            <label for="">PRODUCT TYPE NAME <span class="text-danger">*</span></label>
+            <input type="text" name="NAME" id="NAME" value="{{$PRODUCT_TYPE_DETAILS->mpt_name}}" class="form-control" required>
         </div>
         <div class="col-lg-3 mt-2">
             <label for="">STATUS <span class="text-danger">*</span></label>
             <select name="STATUS" id="STATUS" class="form-select">
-                @if($GRADE_DETAILS->mg_is_active == 1)
+                @if($PRODUCT_TYPE_DETAILS->mpt_is_active == 1)
                 <option value="1" selected>ACTIVE</option>
                 <option value="0">IN-ACTIVE</option>
                 @else
@@ -19,7 +19,7 @@
             </select>
         </div>
         <div class="col-lg-3 mt-2">
-            <div id="GRADE_EDIT_FORM_BTN" style="margin-top: 27px;">
+            <div id="PRODUCT_TYPE_EDIT_FORM_BTN" style="margin-top: 27px;">
                 <button class="btn btn-primary w-100" type="submit">UPDATE</button>
             </div>
         </div>
@@ -34,26 +34,26 @@
             }
         });
 
-        $('#GRADE_EDIT_FORM').on('submit', function(e) {
+        $('#PRODUCT_TYPE_EDIT_FORM').on('submit', function(e) {
             e.preventDefault();
-            $('#GRADE_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" disabled><i class="bx bx-loader bx-spin font-size-16 align-middle me-2"></i> VERIFYING..</button>');
+            $('#PRODUCT_TYPE_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" disabled><i class="bx bx-loader bx-spin font-size-16 align-middle me-2"></i> VERIFYING..</button>');
 
             e.preventDefault();
             var formData = $(this).serialize();
 
             $.ajax({
-                url: "{{url('/')}}/update_grade",
+                url: "{{url('/')}}/update_product_type",
                 type: "POST",
                 data: formData,
                 dataType: 'json',
                 success: function(data) {
 
                     if (data.success) {
-                        const closeButton = document.querySelector('#edit_grade_modal .btn[data-bs-dismiss="modal"]');
+                        const closeButton = document.querySelector('#edit_product_type_modal .btn[data-bs-dismiss="modal"]');
                         if (closeButton) {
                             closeButton.click();
                         }
-                        $('#GRADE_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                        $('#PRODUCT_TYPE_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                         Swal.fire(
                             'Success!',
                             data.success,
@@ -73,7 +73,7 @@
                             data.error,
                             'error'
                         );
-                        $('#GRADE_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                        $('#PRODUCT_TYPE_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                     }
                 },
                 error: function(error) {
@@ -82,7 +82,7 @@
                         error,
                         'error'
                     );
-                    $('#GRADE_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                    $('#PRODUCT_TYPE_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                 }
             });
         });

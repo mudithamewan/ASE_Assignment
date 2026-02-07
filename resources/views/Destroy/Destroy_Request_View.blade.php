@@ -96,7 +96,7 @@
                                     <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#approval_view_{{$AA_ID}}">APPROVAL</button>
                                     @endif
                                     <script>
-                                        // Ajax for add grade
+                                        // Ajax for add level
                                         $(document).ready(function() {
                                             $('#APPROVAL_FORM').on('submit', function(e) {
                                                 e.preventDefault();
@@ -203,7 +203,7 @@
                                 <div class="card-body">
                                     <table class="table table-bordered table-sm">
                                         <tr class="table-light">
-                                            <th>ISBN</th>
+                                            <th>SKU</th>
                                             <th>PRODUCT</th>
                                             <th>SELLING PRICE</th>
                                             <th>QTY</th>
@@ -241,7 +241,7 @@
                                     </div>
                                     <table class="table table-bordered table-sm">
                                         <tr class="table-light">
-                                            <th>ISBN</th>
+                                            <th>SKU</th>
                                             <th>PRODUCT</th>
                                             <th>SELLING PRICE</th>
                                             <th>QTY</th>

@@ -11,7 +11,7 @@
             <th>PRODUCT CODE</th>
             <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
             <td>{{str_pad($PRODUCTS[0]->p_id, 5, '0', STR_PAD_LEFT)}}</td>
-            <th>ISBN</th>
+            <th>SKU</th>
             <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
             <td>{{$PRODUCTS[0]->p_isbn}}</td>
         </tr>
@@ -25,7 +25,7 @@
     <table class="table table-sm mt-4 table-bordered">
         <tr class="table-light">
             <th style="text-align: center;">PRODUCT CODE</th>
-            <th style="text-align: center;">PRODUCT ISBN</th>
+            <th style="text-align: center;">PRODUCT SKU</th>
             <th style="text-align: center;">PRODUCT NAME</th>
             <th style="text-align: center;">PRICE</th>
             <th style="text-align: center;">ACTION</th>

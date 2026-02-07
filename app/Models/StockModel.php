@@ -46,16 +46,16 @@ class StockModel extends Model
                 DB::raw('MAX(products.p_is_active) AS p_is_active'),
                 DB::raw('MAX(products.p_name) AS p_name'),
                 DB::raw('MAX(products.p_isbn) AS p_isbn'),
-                DB::raw('MAX(products.p_author) AS p_author'),
-                DB::raw('MAX(products.p_publisher_id) AS p_publisher_id'),
-                DB::raw('MAX(products.p_mm_id) AS p_mm_id'),
+                DB::raw('MAX(products.p_brand) AS p_brand'),
+                DB::raw('MAX(products.p_supplier_id) AS p_supplier_id'),
+                DB::raw('MAX(products.p_mpt_id) AS p_mpt_id'),
                 DB::raw('MAX(products.p_mc_id) AS p_mc_id'),
                 DB::raw('MAX(products.p_msc_id) AS p_msc_id'),
                 DB::raw('MAX(products.p_description) AS p_description'),
-                DB::raw('MAX(products.p_edition) AS p_edition'),
-                DB::raw('MAX(products.p_published_year) AS p_published_year'),
-                DB::raw('MAX(products.p_page_count) AS p_page_count'),
-                DB::raw('MAX(products.p_mbf_id) AS p_mbf_id'),
+                DB::raw('MAX(products.p_model) AS p_model'),
+                DB::raw('MAX(products.p_manufacture_year) AS p_manufacture_year'),
+                DB::raw('MAX(products.p_weight) AS p_weight'),
+                DB::raw('MAX(products.p_mpact_id) AS p_mpact_id'),
                 DB::raw('MAX(available_stock.as_id) AS as_id'),
                 DB::raw('COUNT(available_stock.as_id) AS price_count'),
                 DB::raw('SUM(available_stock.as_available_qty) as as_available_qty'),
@@ -258,8 +258,8 @@ class StockModel extends Model
         $query = DB::table('available_stock')
             ->join('products', 'products.p_id', '=', 'available_stock.as_p_id')
             ->join('master_warehouses', 'master_warehouses.mw_id', '=', 'available_stock.as_mw_id')
-            ->join('organizations', 'organizations.o_id', '=', 'products.p_publisher_id')
-            ->join('master_medium', 'master_medium.mm_id', '=', 'products.p_mm_id')
+            ->join('organizations', 'organizations.o_id', '=', 'products.p_supplier_id')
+            ->join('master_product_types', 'master_product_types.mpt_id', '=', 'products.p_mpt_id')
             ->join('master_categories', 'master_categories.mc_id', '=', 'products.p_mc_id')
             ->join('master_sub_categories', 'master_sub_categories.msc_id', '=', 'products.p_msc_id')
             ->where('available_stock.as_status', 1)
@@ -270,19 +270,19 @@ class StockModel extends Model
                 'products.*',
                 'master_warehouses.*',
                 'organizations.*',
-                'master_medium.*',
+                'master_product_types.*',
                 'master_categories.*',
                 'master_sub_categories.*',
-                DB::raw("(SELECT GROUP_CONCAT(DISTINCT master_grades.mg_name ORDER BY master_grades.mg_name SEPARATOR ', ')
-            FROM product_grades
-            JOIN master_grades ON master_grades.mg_id = product_grades.pg_mg_id
-            WHERE product_grades.pg_p_id = products.p_id
-            AND product_grades.pg_status = 1) AS grades"),
-                DB::raw("(SELECT GROUP_CONCAT(DISTINCT master_subjects.ms_name ORDER BY master_subjects.ms_name SEPARATOR ', ')
-            FROM product_subjects
-            JOIN master_subjects ON master_subjects.ms_id = product_subjects.ps_ms_id
-            WHERE product_subjects.ps_p_id = products.p_id
-            AND product_subjects.ps_status = 1) AS subjects")
+                DB::raw("(SELECT GROUP_CONCAT(DISTINCT master_levels.ml_name ORDER BY master_levels.ml_name SEPARATOR ', ')
+            FROM product_level
+            JOIN master_levels ON master_levels.ml_id = product_level.pl_ml_id
+            WHERE product_level.pl_p_id = products.p_id
+            AND product_level.pl_status = 1) AS levels"),
+                DB::raw("(SELECT GROUP_CONCAT(DISTINCT master_tags.mt_name ORDER BY master_tags.mt_name SEPARATOR ', ')
+            FROM product_tags
+            JOIN master_tags ON master_tags.mt_id = product_tags.pt_mt_id
+            WHERE product_tags.pt_p_id = products.p_id
+            AND product_tags.pt_status = 1) AS tags")
             );
 
         if ($MW_ID != 'ALL') {

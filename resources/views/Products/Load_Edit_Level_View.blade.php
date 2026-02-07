@@ -1,15 +1,15 @@
-<form id="MEDIUM_EDIT_FORM">
+<form id="LEVEL_EDIT_FORM">
     @csrf
-    <input type="hidden" name="MM_ID" id="MM_ID" value="{{$MEDIUM_DETAILS->mm_id}}">
+    <input type="hidden" name="ML_ID" id="ML_ID" value="{{$LEVEL_DETAILS->ml_id}}">
     <div class="row">
         <div class="col-lg-6 mt-2">
-            <label for="">MEDIUM NAME <span class="text-danger">*</span></label>
-            <input type="text" name="NAME" id="NAME" value="{{$MEDIUM_DETAILS->mm_name}}" class="form-control" required>
+            <label for="">LEVEL <span class="text-danger">*</span></label>
+            <input type="text" name="NAME" id="NAME" value="{{$LEVEL_DETAILS->ml_name}}" class="form-control" required>
         </div>
         <div class="col-lg-3 mt-2">
             <label for="">STATUS <span class="text-danger">*</span></label>
             <select name="STATUS" id="STATUS" class="form-select">
-                @if($MEDIUM_DETAILS->mm_is_active == 1)
+                @if($LEVEL_DETAILS->ml_is_active == 1)
                 <option value="1" selected>ACTIVE</option>
                 <option value="0">IN-ACTIVE</option>
                 @else
@@ -19,7 +19,7 @@
             </select>
         </div>
         <div class="col-lg-3 mt-2">
-            <div id="MEDIUM_EDIT_FORM_BTN" style="margin-top: 27px;">
+            <div id="LEVEL_EDIT_FORM_BTN" style="margin-top: 27px;">
                 <button class="btn btn-primary w-100" type="submit">UPDATE</button>
             </div>
         </div>
@@ -34,26 +34,26 @@
             }
         });
 
-        $('#MEDIUM_EDIT_FORM').on('submit', function(e) {
+        $('#LEVEL_EDIT_FORM').on('submit', function(e) {
             e.preventDefault();
-            $('#MEDIUM_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" disabled><i class="bx bx-loader bx-spin font-size-16 align-middle me-2"></i> VERIFYING..</button>');
+            $('#LEVEL_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" disabled><i class="bx bx-loader bx-spin font-size-16 align-middle me-2"></i> VERIFYING..</button>');
 
             e.preventDefault();
             var formData = $(this).serialize();
 
             $.ajax({
-                url: "{{url('/')}}/update_medium",
+                url: "{{url('/')}}/update_level",
                 type: "POST",
                 data: formData,
                 dataType: 'json',
                 success: function(data) {
 
                     if (data.success) {
-                        const closeButton = document.querySelector('#edit_medium_modal .btn[data-bs-dismiss="modal"]');
+                        const closeButton = document.querySelector('#edit_level_modal .btn[data-bs-dismiss="modal"]');
                         if (closeButton) {
                             closeButton.click();
                         }
-                        $('#MEDIUM_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                        $('#LEVEL_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                         Swal.fire(
                             'Success!',
                             data.success,
@@ -73,7 +73,7 @@
                             data.error,
                             'error'
                         );
-                        $('#MEDIUM_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                        $('#LEVEL_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                     }
                 },
                 error: function(error) {
@@ -82,7 +82,7 @@
                         error,
                         'error'
                     );
-                    $('#MEDIUM_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                    $('#LEVEL_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                 }
             });
         });
