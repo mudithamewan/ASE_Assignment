@@ -8,18 +8,18 @@
             <div class="navbar-brand-box">
                 <a href="{{url('/')}}/Dashboard" class="logo logo-dark">
                     <span class="logo-sm">
-                        <img src="{{url('/')}}/assets/images/logo.png" alt="" height="30">
+                        <img src="{{url('/')}}/assets/images/logo.png" alt="" height="40">
                     </span>
                     <span class="logo-lg">
-                        <img src="{{url('/')}}/assets/images/logo-dark.png" alt="" height="17">
+                        <img src="{{url('/')}}/assets/images/logo-dark.png" alt="" height="40">
                     </span>
                 </a>
                 <a href="{{url('/')}}/Dashboard" class="logo logo-light">
                     <span class="logo-sm">
-                        <img src="{{url('/')}}/assets/images/logo-light.png" alt="" height="25">
+                        <img src="{{url('/')}}/assets/images/logo-light.png" alt="" height="30">
                     </span>
                     <span class="logo-lg">
-                        <img src="{{url('/')}}/assets/images/logo-light.png" alt="" height="30">
+                        <img src="{{url('/')}}/assets/images/logo-light.png" alt="" height="40">
                     </span>
                 </a>
             </div>
