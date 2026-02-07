@@ -176,9 +176,9 @@ $ACCESS_AREA_HEADINGS = session('USER_ACCESS_HEADERS');
                         <span key="t-utility">Categories</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{url('/')}}/Category_Medium">Medium</a></li>
-                        <li><a href="{{url('/')}}/Category_Grades">Grades</a></li>
-                        <li><a href="{{url('/')}}/Category_Subjects">Subjects</a></li>
+                        <li><a href="{{url('/')}}/Category_Product_Type">Product Type</a></li>
+                        <li><a href="{{url('/')}}/Category_Levels">Levels</a></li>
+                        <li><a href="{{url('/')}}/Category_Tags">Tags</a></li>
                         <li><a href="{{url('/')}}/Category">Category</a></li>
                         <li><a href="{{url('/')}}/Category_Sub_Category">Sub Category</a></li>
                     </ul>

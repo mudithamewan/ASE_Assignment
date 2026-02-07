@@ -12,42 +12,42 @@ class ProductModel extends Model
 {
     use HasFactory;
 
-    public function get_mediums()
+    public function get_product_types()
     {
-        $data = DB::table('master_medium')
+        $data = DB::table('master_product_types')
             ->select(
-                'master_medium.*',
+                'master_product_types.*',
                 'in_user.*',
                 DB::raw('up_user.su_name AS update_user')
             )
-            ->join('system_users as in_user', 'in_user.su_id', '=', 'master_medium.mm_inserted_by')
-            ->leftJoin('system_users as up_user', 'up_user.su_id', '=', 'master_medium.mm_updated_by')
-            ->where('master_medium.mm_status', 1)
-            ->orderByDesc('master_medium.mm_inserted_date')
+            ->join('system_users as in_user', 'in_user.su_id', '=', 'master_product_types.mpt_inserted_by')
+            ->leftJoin('system_users as up_user', 'up_user.su_id', '=', 'master_product_types.mpt_updated_by')
+            ->where('master_product_types.mpt_status', 1)
+            ->orderByDesc('master_product_types.mpt_inserted_date')
             ->get();
 
 
         return $data;
     }
 
-    public function get_active_mediums()
+    public function get_active_product_types()
     {
-        $data = DB::table('master_medium')
-            ->join('system_users', 'system_users.su_id', '=', 'master_medium.mm_inserted_by')
-            ->where('master_medium.mm_status', 1)
-            ->where('master_medium.mm_is_active', 1)
+        $data = DB::table('master_product_types')
+            ->join('system_users', 'system_users.su_id', '=', 'master_product_types.mpt_inserted_by')
+            ->where('master_product_types.mpt_status', 1)
+            ->where('master_product_types.mpt_is_active', 1)
             ->select('*')
-            ->orderByDesc('master_medium.mm_name')
+            ->orderByDesc('master_product_types.mpt_name')
             ->get();
 
         return $data;
     }
 
-    public function get_medium_details_by_id($ID)
+    public function get_product_type_details_by_id($ID)
     {
-        $data = DB::table('master_medium')
-            ->join('system_users', 'system_users.su_id', '=', 'master_medium.mm_inserted_by')
-            ->where('master_medium.mm_id', $ID)
+        $data = DB::table('master_product_types')
+            ->join('system_users', 'system_users.su_id', '=', 'master_product_types.mpt_inserted_by')
+            ->where('master_product_types.mpt_id', $ID)
             ->select('*')
             ->first();
 
@@ -56,16 +56,16 @@ class ProductModel extends Model
 
     public function get_gades()
     {
-        $data = DB::table('master_grades')
+        $data = DB::table('master_levels')
             ->select(
-                'master_grades.*',
+                'master_levels.*',
                 'in_user.*',
                 DB::raw('up_user.su_name AS update_user')
             )
-            ->join('system_users as in_user', 'in_user.su_id', '=', 'master_grades.mg_inserted_by')
-            ->leftJoin('system_users as up_user', 'up_user.su_id', '=', 'master_grades.mg_updated_by')
-            ->where('master_grades.mg_status', 1)
-            ->orderBy('master_grades.mg_inserted_date', 'DESC')
+            ->join('system_users as in_user', 'in_user.su_id', '=', 'master_levels.ml_inserted_by')
+            ->leftJoin('system_users as up_user', 'up_user.su_id', '=', 'master_levels.ml_updated_by')
+            ->where('master_levels.ml_status', 1)
+            ->orderBy('master_levels.ml_inserted_date', 'DESC')
             ->get();
 
         return $data;
@@ -73,64 +73,64 @@ class ProductModel extends Model
 
     public function get_active_gades()
     {
-        $data = DB::table('master_grades')
-            ->join('system_users', 'system_users.su_id', '=', 'master_grades.mg_inserted_by')
-            ->where('master_grades.mg_status', 1)
-            ->where('master_grades.mg_is_active', 1)
+        $data = DB::table('master_levels')
+            ->join('system_users', 'system_users.su_id', '=', 'master_levels.ml_inserted_by')
+            ->where('master_levels.ml_status', 1)
+            ->where('master_levels.ml_is_active', 1)
             ->select('*')
-            ->orderByDesc('master_grades.mg_name')
+            ->orderByDesc('master_levels.ml_name')
             ->get();
 
         return $data;
     }
 
-    public function get_grade_details_by_id($ID)
+    public function get_level_details_by_id($ID)
     {
-        $data = DB::table('master_grades')
-            ->join('system_users', 'system_users.su_id', '=', 'master_grades.mg_inserted_by')
-            ->where('master_grades.mg_id', $ID)
+        $data = DB::table('master_levels')
+            ->join('system_users', 'system_users.su_id', '=', 'master_levels.ml_inserted_by')
+            ->where('master_levels.ml_id', $ID)
             ->select('*')
             ->first();
 
         return $data;
     }
 
-    public function get_subjects()
+    public function get_tags()
     {
-        $data = DB::table('master_subjects')
+        $data = DB::table('master_tags')
             ->select(
-                'master_subjects.*',
+                'master_tags.*',
                 'in_user.*',
                 DB::raw('up_user.su_name AS update_user')
             )
-            ->join('system_users as in_user', 'in_user.su_id', '=', 'master_subjects.ms_inserted_by')
-            ->leftJoin('system_users as up_user', 'up_user.su_id', '=', 'master_subjects.ms_updated_by')
-            ->where('master_subjects.ms_status', 1)
-            ->orderByDesc('master_subjects.ms_inserted_date')
+            ->join('system_users as in_user', 'in_user.su_id', '=', 'master_tags.mt_inserted_by')
+            ->leftJoin('system_users as up_user', 'up_user.su_id', '=', 'master_tags.mt_updated_by')
+            ->where('master_tags.mt_status', 1)
+            ->orderByDesc('master_tags.mt_inserted_date')
             ->get();
 
 
         return $data;
     }
 
-    public function get_active_subjects()
+    public function get_active_tags()
     {
-        $data = DB::table('master_subjects')
-            ->join('system_users', 'system_users.su_id', '=', 'master_subjects.ms_inserted_by')
-            ->where('master_subjects.ms_status', 1)
-            ->where('master_subjects.ms_is_active', 1)
+        $data = DB::table('master_tags')
+            ->join('system_users', 'system_users.su_id', '=', 'master_tags.mt_inserted_by')
+            ->where('master_tags.mt_status', 1)
+            ->where('master_tags.mt_is_active', 1)
             ->select('*')
-            ->orderByDesc('master_subjects.ms_name')
+            ->orderByDesc('master_tags.mt_name')
             ->get();
 
         return $data;
     }
 
-    public function get_subject_details_by_id($ID)
+    public function get_tag_details_by_id($ID)
     {
-        $data = DB::table('master_subjects')
-            ->join('system_users', 'system_users.su_id', '=', 'master_subjects.ms_inserted_by')
-            ->where('master_subjects.ms_id', $ID)
+        $data = DB::table('master_tags')
+            ->join('system_users', 'system_users.su_id', '=', 'master_tags.mt_inserted_by')
+            ->where('master_tags.mt_id', $ID)
             ->select('*')
             ->first();
 
@@ -211,13 +211,13 @@ class ProductModel extends Model
         return $data;
     }
 
-    public function get_sub_category_by_search($TEXT, $MM_ID)
+    public function get_sub_category_by_search($TEXT, $MPT_ID)
     {
         $result = DB::table('master_sub_categories')
             ->select('*')
             ->where('msc_status', 1)
             ->where('msc_is_active', 1)
-            ->where('msc_mc_id', $MM_ID)
+            ->where('msc_mc_id', $MPT_ID)
             ->whereRaw('LOWER(msc_name) LIKE ?', ['%' . strtolower($TEXT) . '%'])
             ->get();
 
@@ -226,8 +226,8 @@ class ProductModel extends Model
 
     public function get_book_formats()
     {
-        $data = DB::table('master_book_formats')
-            ->where('master_book_formats.mbf_status', 1)
+        $data = DB::table('master_packing_types')
+            ->where('master_packing_types.mpact_status', 1)
             ->select('*')
             ->get();
 
@@ -242,11 +242,11 @@ class ProductModel extends Model
                 $join->on('product_documents.pd_p_id', '=', 'products.p_id')
                     ->where('product_documents.pd_status', 1);
             })
-            ->join('organizations', 'organizations.o_id', '=', 'products.p_publisher_id')
-            ->join('master_medium', 'master_medium.mm_id', '=', 'products.p_mm_id')
+            ->join('organizations', 'organizations.o_id', '=', 'products.p_supplier_id')
+            ->join('master_product_types', 'master_product_types.mpt_id', '=', 'products.p_mpt_id')
             ->join('master_categories', 'master_categories.mc_id', '=', 'products.p_mc_id')
             ->join('master_sub_categories', 'master_sub_categories.msc_id', '=', 'products.p_msc_id')
-            ->leftjoin('master_book_formats', 'master_book_formats.mbf_id', '=', 'products.p_mbf_id')
+            ->leftjoin('master_packing_types', 'master_packing_types.mpact_id', '=', 'products.p_mpact_id')
             ->where('products.p_id', $P_ID)
             ->select('*')
             ->first();
@@ -254,24 +254,24 @@ class ProductModel extends Model
         return $data;
     }
 
-    public function get_product_grades($P_ID)
+    public function get_product_level($P_ID)
     {
-        $data = DB::table('product_grades')
-            ->join('master_grades', 'master_grades.mg_id', '=', 'product_grades.pg_mg_id')
-            ->where('product_grades.pg_status', 1)
-            ->where('product_grades.pg_p_id', $P_ID)
+        $data = DB::table('product_level')
+            ->join('master_levels', 'master_levels.ml_id', '=', 'product_level.pl_ml_id')
+            ->where('product_level.pl_status', 1)
+            ->where('product_level.pl_p_id', $P_ID)
             ->select('*')
             ->get();
 
         return $data;
     }
 
-    public function get_product_subjects($P_ID)
+    public function get_product_tags($P_ID)
     {
-        $data = DB::table('product_subjects')
-            ->join('master_subjects', 'master_subjects.ms_id', '=', 'product_subjects.ps_ms_id')
-            ->where('product_subjects.ps_status', 1)
-            ->where('product_subjects.ps_p_id', $P_ID)
+        $data = DB::table('product_tags')
+            ->join('master_tags', 'master_tags.mt_id', '=', 'product_tags.pt_mt_id')
+            ->where('product_tags.pt_status', 1)
+            ->where('product_tags.pt_p_id', $P_ID)
             ->select('*')
             ->get();
 
@@ -287,30 +287,30 @@ class ProductModel extends Model
             ->select(
                 'p.*',
                 'o.o_business_name',
-                'mm.mm_name',
+                'mm.mpt_name',
                 'mc.mc_name',
                 'msc.msc_name',
-                'mbf.mbf_name',
-                DB::raw("GROUP_CONCAT(DISTINCT mg.mg_name ORDER BY mg.mg_name SEPARATOR ', ') as grades"),
-                DB::raw("GROUP_CONCAT(DISTINCT ms.ms_name ORDER BY ms.ms_name SEPARATOR ', ') as subjects"),
+                'mbf.mpact_name',
+                DB::raw("GROUP_CONCAT(DISTINCT mg.ml_name ORDER BY mg.ml_name SEPARATOR ', ') as levels"),
+                DB::raw("GROUP_CONCAT(DISTINCT ms.mt_name ORDER BY ms.mt_name SEPARATOR ', ') as tags"),
                 'in_user.su_name as inserted_by',
                 'up_user.su_name as updated_by'
             )
-            ->join('master_medium as mm', 'mm.mm_id', '=', 'p.p_mm_id')
+            ->join('master_product_types as mm', 'mm.mpt_id', '=', 'p.p_mpt_id')
             ->join('master_categories as mc', 'mc.mc_id', '=', 'p.p_mc_id')
             ->join('master_sub_categories as msc', 'msc.msc_id', '=', 'p.p_msc_id')
-            ->leftJoin('master_book_formats as mbf', 'mbf.mbf_id', '=', 'p.p_mbf_id')
-            ->join('organizations as o', 'o.o_id', '=', 'p.p_publisher_id')
-            ->leftJoin('product_grades as pg', function ($join) {
-                $join->on('pg.pg_p_id', '=', 'p.p_id')
-                    ->where('pg.pg_status', 1);
+            ->leftJoin('master_packing_types as mbf', 'mbf.mpact_id', '=', 'p.p_mpact_id')
+            ->join('organizations as o', 'o.o_id', '=', 'p.p_supplier_id')
+            ->leftJoin('product_level as pg', function ($join) {
+                $join->on('pg.pl_p_id', '=', 'p.p_id')
+                    ->where('pg.pl_status', 1);
             })
-            ->leftJoin('master_grades as mg', 'mg.mg_id', '=', 'pg.pg_mg_id')
-            ->leftJoin('product_subjects as ps', function ($join) {
-                $join->on('ps.ps_p_id', '=', 'p.p_id')
-                    ->where('ps.ps_status', 1);
+            ->leftJoin('master_levels as mg', 'mg.ml_id', '=', 'pg.pl_ml_id')
+            ->leftJoin('product_tags as ps', function ($join) {
+                $join->on('ps.pt_p_id', '=', 'p.p_id')
+                    ->where('ps.pt_status', 1);
             })
-            ->leftJoin('master_subjects as ms', 'ms.ms_id', '=', 'ps.ps_ms_id')
+            ->leftJoin('master_tags as ms', 'ms.mt_id', '=', 'ps.pt_mt_id')
 
 
             ->leftJoin('system_users as in_user', 'in_user.su_id', '=', 'p.p_inserted_by')
@@ -426,8 +426,8 @@ class ProductModel extends Model
         $query = DB::table('available_stock')
             ->join('products', 'products.p_id', '=', 'available_stock.as_p_id')
             ->join('master_warehouses', 'master_warehouses.mw_id', '=', 'available_stock.as_mw_id')
-            ->join('organizations', 'organizations.o_id', '=', 'products.p_publisher_id')
-            ->join('master_medium', 'master_medium.mm_id', '=', 'products.p_mm_id')
+            ->join('organizations', 'organizations.o_id', '=', 'products.p_supplier_id')
+            ->join('master_product_types', 'master_product_types.mpt_id', '=', 'products.p_mpt_id')
             ->join('master_categories', 'master_categories.mc_id', '=', 'products.p_mc_id')
             ->join('master_sub_categories', 'master_sub_categories.msc_id', '=', 'products.p_msc_id')
             ->where('available_stock.as_status', 1)
@@ -438,19 +438,19 @@ class ProductModel extends Model
                 'products.*',
                 'master_warehouses.*',
                 'organizations.*',
-                'master_medium.*',
+                'master_product_types.*',
                 'master_categories.*',
                 'master_sub_categories.*',
-                DB::raw("(SELECT GROUP_CONCAT(DISTINCT master_grades.mg_name ORDER BY master_grades.mg_name SEPARATOR ', ')
-            FROM product_grades
-            JOIN master_grades ON master_grades.mg_id = product_grades.pg_mg_id
-            WHERE product_grades.pg_p_id = products.p_id
-            AND product_grades.pg_status = 1) AS grades"),
-                DB::raw("(SELECT GROUP_CONCAT(DISTINCT master_subjects.ms_name ORDER BY master_subjects.ms_name SEPARATOR ', ')
-            FROM product_subjects
-            JOIN master_subjects ON master_subjects.ms_id = product_subjects.ps_ms_id
-            WHERE product_subjects.ps_p_id = products.p_id
-            AND product_subjects.ps_status = 1) AS subjects")
+                DB::raw("(SELECT GROUP_CONCAT(DISTINCT master_levels.ml_name ORDER BY master_levels.ml_name SEPARATOR ', ')
+            FROM product_level
+            JOIN master_levels ON master_levels.ml_id = product_level.pl_ml_id
+            WHERE product_level.pl_p_id = products.p_id
+            AND product_level.pl_status = 1) AS levels"),
+                DB::raw("(SELECT GROUP_CONCAT(DISTINCT master_tags.mt_name ORDER BY master_tags.mt_name SEPARATOR ', ')
+            FROM product_tags
+            JOIN master_tags ON master_tags.mt_id = product_tags.pt_mt_id
+            WHERE product_tags.pt_p_id = products.p_id
+            AND product_tags.pt_status = 1) AS tags")
             );
 
         if ($MW_ID != 'ALL') {

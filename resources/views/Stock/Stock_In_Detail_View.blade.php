@@ -78,7 +78,7 @@
                     <th>#</th>
                     <th>PRODUCT CODE</th>
                     <th>PRODUCT NAME</th>
-                    <th>ISBN</th>
+                    <th>SKU</th>
                     <th>UNIT PURCHASE AMOUNT</th>
                     <th>UNIT SELLING AMOUNT</th>
                     <th>QTY</th>

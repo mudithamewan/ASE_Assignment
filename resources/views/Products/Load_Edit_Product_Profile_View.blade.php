@@ -18,60 +18,60 @@
                 <input type="text" name="NAME" id="NAME" class="form-control" value="{{$PRODUCT_DETAILS->p_name}}">
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">ISBN</label>
+                <label for="">SKU</label>
                 <input type="text" name="ISBN" id="ISBN" class="form-control" value="{{$PRODUCT_DETAILS->p_isbn}}">
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">AUTHOR</label>
-                <input type="text" name="AUTHOR" id="AUTHOR" class="form-control" value="{{$PRODUCT_DETAILS->p_author}}">
+                <label for="">BRAND</label>
+                <input type="text" name="BRAND" id="BRAND" class="form-control" value="{{$PRODUCT_DETAILS->p_brand}}">
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">PUBLISHER</label>
-                <select name="PUBLISHER_ID" id="PUBLISHER_ID" class="form-control select2" width="100%">
-                    @foreach($PUBLISHERS as $PUBLISHER)
-                    @if($PRODUCT_DETAILS->p_publisher_id == $PUBLISHER->o_id)
-                    <option value="{{$PUBLISHER->o_id}}" selected>{{$PUBLISHER->o_business_name}} ({{$PUBLISHER->o_name}})</option>
+                <label for="">SUPPLIER_ID</label>
+                <select name="SUPPLIER_ID" id="SUPPLIER_ID" class="form-control select2" width="100%">
+                    @foreach($SUPPLIERS as $SUPPLIER)
+                    @if($PRODUCT_DETAILS->p_supplier_id == $SUPPLIER->o_id)
+                    <option value="{{$SUPPLIER->o_id}}" selected>{{$SUPPLIER->o_business_name}} ({{$SUPPLIER->o_name}})</option>
                     @else
-                    <option value="{{$PUBLISHER->o_id}}">{{$PUBLISHER->o_business_name}} ({{$PUBLISHER->o_name}})</option>
+                    <option value="{{$SUPPLIER->o_id}}">{{$SUPPLIER->o_business_name}} ({{$SUPPLIER->o_name}})</option>
                     @endif
                     @endforeach
                 </select>
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">MEDIUM</label>
-                <select name="MM_ID" id="MM_ID" class="form-control select2" width="100%">
-                    @foreach($MEDIUMS as $MEDIUM)
-                    @if($PRODUCT_DETAILS->p_mm_id == $MEDIUM->mm_id)
-                    <option value="{{$MEDIUM->mm_id}}" selected>{{$MEDIUM->mm_name}}</option>
+                <label for="">PRODUCT TYPE</label>
+                <select name="MPT_ID" id="MPT_ID" class="form-control select2" width="100%">
+                    @foreach($PRODUCT_TYPES as $PRODUCT_TYPE)
+                    @if($PRODUCT_DETAILS->p_mpt_id == $PRODUCT_TYPE->mpt_id)
+                    <option value="{{$PRODUCT_TYPE->mpt_id}}" selected>{{$PRODUCT_TYPE->mpt_name}}</option>
                     @else
-                    <option value="{{$MEDIUM->mm_id}}">{{$MEDIUM->mm_name}}</option>
+                    <option value="{{$PRODUCT_TYPE->mpt_id}}">{{$PRODUCT_TYPE->mpt_name}}</option>
                     @endif
                     @endforeach
                 </select>
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">GRADES</label>
-                <div id="selectGrades">
-                    <select class="select2 form-select select2-multiple" multiple="multiple" id="MG_ID" data-placeholder="Choose ..." style="width:100%" name="MG_ID[]">
-                        @foreach($GRADES as $DATA)
-                        @if (in_array($DATA->mg_id, $PRODUCT_GRADES_IDS))
-                        <option value="{{ $DATA->mg_id }}" selected>{{ $DATA->mg_name }}</option>
+                <label for="">LEVELS</label>
+                <div id="selectLevels">
+                    <select class="select2 form-select select2-multiple" multiple="multiple" id="ML_ID" data-placeholder="Choose ..." style="width:100%" name="ML_ID[]">
+                        @foreach($LEVELS as $DATA)
+                        @if (in_array($DATA->ml_id, $PRODUCT_LEVELS_IDS))
+                        <option value="{{ $DATA->ml_id }}" selected>{{ $DATA->ml_name }}</option>
                         @else
-                        <option value="{{ $DATA->mg_id }}">{{ $DATA->mg_name }}</option>
+                        <option value="{{ $DATA->ml_id }}">{{ $DATA->ml_name }}</option>
                         @endif
                         @endforeach
                     </select>
                 </div>
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">SUBJECTS</label>
-                <div id="selectSubjects">
+                <label for="">TAGS</label>
+                <div id="selectTags">
                     <select class="select2 form-select select2-multiple" multiple="multiple" id="MS_ID" data-placeholder="Choose ..." style="width:100%" name="MS_ID[]">
-                        @foreach($SUBJECTS as $DATA)
-                        @if (in_array($DATA->ms_id, $PRODUCT_SUBJECTS_IDS))
-                        <option value="{{ $DATA->ms_id }}" selected>{{ $DATA->ms_name }}</option>
+                        @foreach($TAGS as $DATA)
+                        @if (in_array($DATA->mt_id, $PRODUCT_TAGS_IDS))
+                        <option value="{{ $DATA->mt_id }}" selected>{{ $DATA->mt_name }}</option>
                         @else
-                        <option value="{{ $DATA->ms_id }}">{{ $DATA->ms_name }}</option>
+                        <option value="{{ $DATA->mt_id }}">{{ $DATA->mt_name }}</option>
                         @endif
                         @endforeach
                     </select>
@@ -124,15 +124,15 @@
                 </div>
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">EDITION</label>
-                <input type="text" name="EDITION" id="EDITION" class="form-control" value="{{$PRODUCT_DETAILS->p_edition}}">
+                <label for="">MODEL</label>
+                <input type="text" name="MODEL" id="MODEL" class="form-control" value="{{$PRODUCT_DETAILS->p_model}}">
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">PUB. YEAR</label>
-                <select name="PUBLICATION_YEAR" id="PUBLICATION_YEAR" class="form-select">
+                <label for="">MANUFACTURE YEAR</label>
+                <select name="MANUFACTURE_YEAR" id="MANUFACTURE_YEAR" class="form-select">
                     <option value="">Select Year</option>
                     <?php for ($y = date("Y"); $y >= 1900; $y--) : ?>
-                        @if($PRODUCT_DETAILS->p_published_year == $y)
+                        @if($PRODUCT_DETAILS->p_manufacture_year == $y)
                         <option value="<?= $y ?>" selected><?= $y ?></option>
                         @else
                         <option value="<?= $y ?>"><?= $y ?></option>
@@ -141,17 +141,17 @@
                 </select>
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">PAGE COUNT</label>
-                <input type="number" name="PAGE_COUNT" id="PAGE_COUNT" class="form-control" value="{{$PRODUCT_DETAILS->p_page_count}}">
+                <label for="">UNIT SIZE / WEIGHT</label>
+                <input type="number" name="WEIGHT" id="WEIGHT" class="form-control" value="{{$PRODUCT_DETAILS->p_weight}}">
             </div>
             <div class="col-xl-6 mt-2">
-                <label for="">FORMAT</label>
-                <select name="FORMAT" id="FORMAT" class="form-select">
-                    @foreach($BOOK_FORMATS as $FORMAT)
-                    @if($PRODUCT_DETAILS->p_mbf_id == $FORMAT->mbf_id)
-                    <option value="{{$FORMAT->mbf_id}}" selected>{{$FORMAT->mbf_name}}</option>
+                <label for="">PACKING TYPE</label>
+                <select name="PACKING_TYPE" id="PACKING_TYPE" class="form-select">
+                    @foreach($PACKING_TYPES as $FORMAT)
+                    @if($PRODUCT_DETAILS->p_mpact_id == $FORMAT->mpact_id)
+                    <option value="{{$FORMAT->mpact_id}}" selected>{{$FORMAT->mpact_name}}</option>
                     @else
-                    <option value="{{$FORMAT->mbf_id}}">{{$FORMAT->mbf_name}}</option>
+                    <option value="{{$FORMAT->mpact_id}}">{{$FORMAT->mpact_name}}</option>
                     @endif
                     @endforeach
                 </select>

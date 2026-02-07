@@ -187,36 +187,36 @@
                                                 <td>{{$PRODUCT_DETAILS->p_name}}</td>
                                             </tr>
                                             <tr>
-                                                <th>ISBN</th>
+                                                <th>SKU</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
                                                 <td>{{$PRODUCT_DETAILS->p_isbn}}</td>
                                             </tr>
                                             <tr>
-                                                <th>AUTHOR</th>
+                                                <th>BRAND</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
-                                                <td>{{$PRODUCT_DETAILS->p_author}}</td>
+                                                <td>{{$PRODUCT_DETAILS->p_brand}}</td>
                                             </tr>
                                             <tr>
-                                                <th>PUBLISHER</th>
+                                                <th>SUPPLIER</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
                                                 <td>{{$PRODUCT_DETAILS->o_business_name}}</td>
                                             </tr>
                                             <tr>
-                                                <th>MEDIUM</th>
+                                                <th>PRODUCT TYPE</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
-                                                <td>{{$PRODUCT_DETAILS->mm_name}}</td>
+                                                <td>{{$PRODUCT_DETAILS->mpt_name}}</td>
                                             </tr>
                                             <tr>
-                                                <th>GRADES</th>
+                                                <th>LEVELS</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
                                                 <td>
                                                     @php
                                                     $text = "";
                                                     @endphp
 
-                                                    @foreach($PRODUCT_GRADES as $GRADE)
+                                                    @foreach($PRODUCT_LEVELS as $LEVEL)
                                                     @php
-                                                    $text .= $GRADE->mg_name.", ";
+                                                    $text .= $LEVEL->ml_name.", ";
                                                     @endphp
                                                     @endforeach
 
@@ -224,16 +224,16 @@
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <th>SUBJECTS</th>
+                                                <th>TAGS</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
                                                 <td>
                                                     @php
                                                     $text = "";
                                                     @endphp
 
-                                                    @foreach($PRODUCT_SUBJECTS as $SUBJECT)
+                                                    @foreach($PRODUCT_TAGS as $TAG)
                                                     @php
-                                                    $text .= $SUBJECT->ms_name.", ";
+                                                    $text .= $TAG->mt_name.", ";
                                                     @endphp
                                                     @endforeach
 
@@ -259,24 +259,24 @@
                                         </div>
                                         <table class="table table-sm">
                                             <tr>
-                                                <th>EDITION</th>
+                                                <th>MODEL</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
-                                                <td>{{$PRODUCT_DETAILS->p_edition}}</td>
+                                                <td>{{$PRODUCT_DETAILS->p_model}}</td>
                                             </tr>
                                             <tr>
-                                                <th>PUBLISHED YEAR</th>
+                                                <th>MANUFACTURE YEAR</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
-                                                <td>{{$PRODUCT_DETAILS->p_published_year}}</td>
+                                                <td>{{$PRODUCT_DETAILS->p_manufacture_year}}</td>
                                             </tr>
                                             <tr>
-                                                <th>PAGE COUNT</th>
+                                                <th>UNIT SIZE / WEIGHT</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
-                                                <td>{{$PRODUCT_DETAILS->p_page_count}}</td>
+                                                <td>{{$PRODUCT_DETAILS->p_weight}}</td>
                                             </tr>
                                             <tr>
-                                                <th>FORMAT</th>
+                                                <th>PACKING TYPE</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
-                                                <td>{{$PRODUCT_DETAILS->mbf_name}}</td>
+                                                <td>{{$PRODUCT_DETAILS->mpact_name}}</td>
                                             </tr>
                                         </table>
                                     </div>

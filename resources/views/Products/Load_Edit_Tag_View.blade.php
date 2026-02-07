@@ -1,15 +1,15 @@
-<form id="SUBJECT_EDIT_FORM">
+<form id="TAG_EDIT_FORM">
     @csrf
-    <input type="hidden" name="MS_ID" id="MS_ID" value="{{$SUBJECT_DETAILS->ms_id}}">
+    <input type="hidden" name="MS_ID" id="MS_ID" value="{{$TAG_DETAILS->mt_id}}">
     <div class="row">
         <div class="col-lg-6 mt-2">
-            <label for="">SUBJECT <span class="text-danger">*</span></label>
-            <input type="text" name="NAME" id="NAME" value="{{$SUBJECT_DETAILS->ms_name}}" class="form-control" required>
+            <label for="">TAG <span class="text-danger">*</span></label>
+            <input type="text" name="NAME" id="NAME" value="{{$TAG_DETAILS->mt_name}}" class="form-control" required>
         </div>
         <div class="col-lg-3 mt-2">
             <label for="">STATUS <span class="text-danger">*</span></label>
             <select name="STATUS" id="STATUS" class="form-select">
-                @if($SUBJECT_DETAILS->ms_is_active == 1)
+                @if($TAG_DETAILS->mt_is_active == 1)
                 <option value="1" selected>ACTIVE</option>
                 <option value="0">IN-ACTIVE</option>
                 @else
@@ -19,7 +19,7 @@
             </select>
         </div>
         <div class="col-lg-3 mt-2">
-            <div id="SUBJECT_EDIT_FORM_BTN" style="margin-top: 27px;">
+            <div id="TAG_EDIT_FORM_BTN" style="margin-top: 27px;">
                 <button class="btn btn-primary w-100" type="submit">UPDATE</button>
             </div>
         </div>
@@ -34,26 +34,26 @@
             }
         });
 
-        $('#SUBJECT_EDIT_FORM').on('submit', function(e) {
+        $('#TAG_EDIT_FORM').on('submit', function(e) {
             e.preventDefault();
-            $('#SUBJECT_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" disabled><i class="bx bx-loader bx-spin font-size-16 align-middle me-2"></i> VERIFYING..</button>');
+            $('#TAG_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" disabled><i class="bx bx-loader bx-spin font-size-16 align-middle me-2"></i> VERIFYING..</button>');
 
             e.preventDefault();
             var formData = $(this).serialize();
 
             $.ajax({
-                url: "{{url('/')}}/update_subject",
+                url: "{{url('/')}}/update_tag",
                 type: "POST",
                 data: formData,
                 dataType: 'json',
                 success: function(data) {
 
                     if (data.success) {
-                        const closeButton = document.querySelector('#edit_subject_modal .btn[data-bs-dismiss="modal"]');
+                        const closeButton = document.querySelector('#edit_tag_modal .btn[data-bs-dismiss="modal"]');
                         if (closeButton) {
                             closeButton.click();
                         }
-                        $('#SUBJECT_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                        $('#TAG_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                         Swal.fire(
                             'Success!',
                             data.success,
@@ -73,7 +73,7 @@
                             data.error,
                             'error'
                         );
-                        $('#SUBJECT_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                        $('#TAG_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                     }
                 },
                 error: function(error) {
@@ -82,7 +82,7 @@
                         error,
                         'error'
                     );
-                    $('#SUBJECT_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
+                    $('#TAG_EDIT_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">UPDATE</button>');
                 }
             });
         });

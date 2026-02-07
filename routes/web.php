@@ -84,21 +84,21 @@ Route::middleware(['check.islog'])->group(function () {
 
 // Product Controller
 Route::middleware(['check.islog'])->group(function () {
-    Route::get('/Category_Medium', [ProductController::class, 'Category_Medium'])->name('/Category_Medium')->middleware('checkAccess:9');
-    Route::post('/get_medium_result_table', [ProductController::class, 'get_medium_result_table'])->name('/get_medium_result_table')->middleware('checkAccess:9');
-    Route::post('/save_new_medium', [ProductController::class, 'save_new_medium'])->name('/save_new_medium')->middleware('checkAccess:9');
-    Route::post('/load_edit_medium_view', [ProductController::class, 'load_edit_medium_view'])->name('/load_edit_medium_view')->middleware('checkAccess:9');
-    Route::post('/update_medium', [ProductController::class, 'update_medium'])->name('/update_medium')->middleware('checkAccess:9');
-    Route::get('/Category_Grades', [ProductController::class, 'Category_Grades'])->name('/Category_Grades')->middleware('checkAccess:9');
-    Route::post('/get_grade_result_table', [ProductController::class, 'get_grade_result_table'])->name('/get_grade_result_table')->middleware('checkAccess:9');
-    Route::post('/save_new_grade', [ProductController::class, 'save_new_grade'])->name('/save_new_grade')->middleware('checkAccess:9');
-    Route::post('/load_edit_grade_view', [ProductController::class, 'load_edit_grade_view'])->name('/load_edit_grade_view')->middleware('checkAccess:9');
-    Route::post('/update_grade', [ProductController::class, 'update_grade'])->name('/update_grade')->middleware('checkAccess:9');
-    Route::get('/Category_Subjects', [ProductController::class, 'Category_Subjects'])->name('/Category_Subjects')->middleware('checkAccess:9');
-    Route::post('/get_subject_result_table', [ProductController::class, 'get_subject_result_table'])->name('/get_subject_result_table')->middleware('checkAccess:9');
-    Route::post('/save_new_subject', [ProductController::class, 'save_new_subject'])->name('/save_new_subject')->middleware('checkAccess:9');
-    Route::post('/load_edit_subject_view', [ProductController::class, 'load_edit_subject_view'])->name('/load_edit_subject_view')->middleware('checkAccess:9');
-    Route::post('/update_subject', [ProductController::class, 'update_subject'])->name('/update_subject')->middleware('checkAccess:9');
+    Route::get('/Category_Product_Type', [ProductController::class, 'Category_Product_Type'])->name('/Category_Product_Type')->middleware('checkAccess:9');
+    Route::post('/get_product_type_result_table', [ProductController::class, 'get_product_type_result_table'])->name('/get_product_type_result_table')->middleware('checkAccess:9');
+    Route::post('/save_new_product_type', [ProductController::class, 'save_new_product_type'])->name('/save_new_product_type')->middleware('checkAccess:9');
+    Route::post('/load_edit_product_type_view', [ProductController::class, 'load_edit_product_type_view'])->name('/load_edit_product_type_view')->middleware('checkAccess:9');
+    Route::post('/update_product_type', [ProductController::class, 'update_product_type'])->name('/update_product_type')->middleware('checkAccess:9');
+    Route::get('/Category_Levels', [ProductController::class, 'Category_Levels'])->name('/Category_Levels')->middleware('checkAccess:9');
+    Route::post('/get_level_result_table', [ProductController::class, 'get_level_result_table'])->name('/get_level_result_table')->middleware('checkAccess:9');
+    Route::post('/save_new_level', [ProductController::class, 'save_new_level'])->name('/save_new_level')->middleware('checkAccess:9');
+    Route::post('/load_edit_level_view', [ProductController::class, 'load_edit_level_view'])->name('/load_edit_level_view')->middleware('checkAccess:9');
+    Route::post('/update_level', [ProductController::class, 'update_level'])->name('/update_level')->middleware('checkAccess:9');
+    Route::get('/Category_Tags', [ProductController::class, 'Category_Tags'])->name('/Category_Tags')->middleware('checkAccess:9');
+    Route::post('/get_tag_result_table', [ProductController::class, 'get_tag_result_table'])->name('/get_tag_result_table')->middleware('checkAccess:9');
+    Route::post('/save_new_tag', [ProductController::class, 'save_new_tag'])->name('/save_new_tag')->middleware('checkAccess:9');
+    Route::post('/load_edit_tag_view', [ProductController::class, 'load_edit_tag_view'])->name('/load_edit_tag_view')->middleware('checkAccess:9');
+    Route::post('/update_tag', [ProductController::class, 'update_tag'])->name('/update_tag')->middleware('checkAccess:9');
     Route::get('/Category', [ProductController::class, 'Category'])->name('/Category')->middleware('checkAccess:9');
     Route::post('/get_category_result_table', [ProductController::class, 'get_category_result_table'])->name('/get_category_result_table')->middleware('checkAccess:9');
     Route::post('/save_new_category', [ProductController::class, 'save_new_category'])->name('/save_new_category')->middleware('checkAccess:9');
@@ -110,7 +110,7 @@ Route::middleware(['check.islog'])->group(function () {
     Route::post('/load_edit_sub_category_view', [ProductController::class, 'load_edit_sub_category_view'])->name('/load_edit_sub_category_view')->middleware('checkAccess:9');
     Route::post('/update_sub_category', [ProductController::class, 'update_sub_category'])->name('/update_sub_category')->middleware('checkAccess:9');
     Route::get('/Add_New_Product', [ProductController::class, 'Add_New_Product'])->name('/Add_New_Product')->middleware('checkAccess:6');
-    Route::get('/get_sub_categories/{MM_ID}', [ProductController::class, 'get_sub_categories'])->name('/get_sub_categories')->middleware('checkAccess:6');
+    Route::get('/get_sub_categories/{MPT_ID}', [ProductController::class, 'get_sub_categories'])->name('/get_sub_categories')->middleware('checkAccess:6');
     Route::post('/save_product', [ProductController::class, 'save_product'])->name('/save_product')->middleware('checkAccess:6');
     Route::get('/Product_Profile/{PRODUCT_ID}', [ProductController::class, 'Product_Profile'])->name('/Product_Profile')->middleware('checkAccess:6||7||8');
     Route::post('/load_edit_product_profile_view', [ProductController::class, 'load_edit_product_profile_view'])->name('/load_edit_product_profile_view')->middleware('checkAccess:7');

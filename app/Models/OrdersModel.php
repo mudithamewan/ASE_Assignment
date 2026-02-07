@@ -69,10 +69,10 @@ class OrdersModel extends Model
             ->join('orders', 'orders.or_id', '=', 'order_items.ori_or_id')
             ->join('organizations', 'organizations.o_id', '=', 'order_items.ori_o_id')
             ->join('products', 'products.p_id', '=', 'order_items.ori_p_id')
-            ->join('master_medium', 'master_medium.mm_id', '=', 'products.p_mm_id')
+            ->join('master_product_types', 'master_product_types.mpt_id', '=', 'products.p_mpt_id')
             ->join('master_categories', 'master_categories.mc_id', '=', 'products.p_mc_id')
             ->join('master_sub_categories', 'master_sub_categories.msc_id', '=', 'products.p_msc_id')
-            ->join('master_book_formats', 'master_book_formats.mbf_id', '=', 'products.p_mbf_id')
+            ->join('master_packing_types', 'master_packing_types.mpact_id', '=', 'products.p_mpact_id')
 
             ->where('order_items.ori_status', 1)
             ->where('order_items.ori_or_id', $OR_ID)
@@ -82,10 +82,10 @@ class OrdersModel extends Model
                 'orders.*',
                 'organizations.*',
                 'products.*',
-                'master_medium.*',
+                'master_product_types.*',
                 'master_categories.*',
                 'master_sub_categories.*',
-                'master_book_formats.*'
+                'master_packing_types.*'
             )
 
             /* Total Available Qty */
@@ -158,10 +158,10 @@ class OrdersModel extends Model
             ->join('orders', 'orders.or_id', '=', 'order_items.ori_or_id')
             ->join('organizations', 'organizations.o_id', '=', 'order_items.ori_o_id')
             ->join('products', 'products.p_id', '=', 'order_items.ori_p_id')
-            ->join('master_medium', 'master_medium.mm_id', '=', 'products.p_mm_id')
+            ->join('master_product_types', 'master_product_types.mpt_id', '=', 'products.p_mpt_id')
             ->join('master_categories', 'master_categories.mc_id', '=', 'products.p_mc_id')
             ->join('master_sub_categories', 'master_sub_categories.msc_id', '=', 'products.p_msc_id')
-            ->join('master_book_formats', 'master_book_formats.mbf_id', '=', 'products.p_mbf_id')
+            ->join('master_packing_types', 'master_packing_types.mpact_id', '=', 'products.p_mpact_id')
             ->where('order_items.ori_status', 1)
             ->where('order_items.ori_or_id', $OR_ID)
             ->groupBy('products.p_id', 'products.p_name', 'products.p_isbn')
@@ -300,8 +300,8 @@ class OrdersModel extends Model
             ->join('order_stock', 'order_stock.os_or_id', '=', 'orders.or_id')
             ->join('master_warehouses', 'master_warehouses.mw_id', '=', 'orders.or_mw_id')
             ->join('products', 'products.p_id', '=', 'order_stock.os_p_id')
-            ->join('organizations', 'organizations.o_id', '=', 'products.p_publisher_id')
-            ->join('master_medium', 'master_medium.mm_id', '=', 'products.p_mm_id')
+            ->join('organizations', 'organizations.o_id', '=', 'products.p_supplier_id')
+            ->join('master_product_types', 'master_product_types.mpt_id', '=', 'products.p_mpt_id')
             ->join('master_categories', 'master_categories.mc_id', '=', 'products.p_mc_id')
             ->join('master_sub_categories', 'master_sub_categories.msc_id', '=', 'products.p_msc_id')
             ->where('orders.or_id', $OR_ID)
@@ -313,15 +313,15 @@ class OrdersModel extends Model
                 DB::raw('SUM(order_stock.os_qty) AS os_qty'),
                 DB::raw('MAX(order_stock.os_selling_amount) AS os_selling_amount'),
                 DB::raw("(
-                    SELECT GROUP_CONCAT(DISTINCT master_grades.mg_name ORDER BY master_grades.mg_name SEPARATOR ', ')
-                    FROM product_grades
-                    JOIN master_grades ON master_grades.mg_id = product_grades.pg_mg_id
-                    WHERE product_grades.pg_p_id = products.p_id
-                    AND product_grades.pg_status = 1
-                ) AS grades")
+                    SELECT GROUP_CONCAT(DISTINCT master_levels.ml_name ORDER BY master_levels.ml_name SEPARATOR ', ')
+                    FROM product_level
+                    JOIN master_levels ON master_levels.ml_id = product_level.pl_ml_id
+                    WHERE product_level.pl_p_id = products.p_id
+                    AND product_level.pl_status = 1
+                ) AS levels")
             )
             ->groupBy('products.p_id', 'products.p_name', 'products.p_isbn')
-            ->orderBy('grades')
+            ->orderBy('levels')
             ->get();
 
         return $results;
