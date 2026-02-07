@@ -86,11 +86,11 @@
                     <tr>
                         <th style="white-space: nowrap;">PRODUCT CODE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                         <th style="white-space: nowrap;">NAME <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
-                        <th style="white-space: nowrap;">ISBN <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
-                        <th style="white-space: nowrap;">PUBLISHER <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
-                        <th style="white-space: nowrap;">MEDIUM <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
-                        <th style="white-space: nowrap;">GRADES <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
-                        <th style="white-space: nowrap;">SUBJECTS <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                        <th style="white-space: nowrap;">SKU <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                        <th style="white-space: nowrap;">SUPPLIER <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                        <th style="white-space: nowrap;">PRODUCT TYPE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                        <th style="white-space: nowrap;">LEVELS <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                        <th style="white-space: nowrap;">TAGS <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                         <th style="white-space: nowrap;">WAREHOUSE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                         <th style="white-space: nowrap;">SELLING PRICE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                         <th style="white-space: nowrap;">AVAILABIL QUANTITY <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
@@ -171,15 +171,15 @@
                     render: renderNA
                 },
                 {
-                    data: 'mm_name',
+                    data: 'mpt_name',
                     render: renderNA
                 },
                 {
-                    data: 'grades',
+                    data: 'levels',
                     render: renderNA
                 },
                 {
-                    data: 'subjects',
+                    data: 'tags',
                     render: renderNA
                 },
                 {

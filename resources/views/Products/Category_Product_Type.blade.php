@@ -80,33 +80,33 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                                <h4 class="mb-sm-0 font-size-18">Subjects Manager</h4>
+                                <h4 class="mb-sm-0 font-size-18">Product Type Manager</h4>
 
-                                <button type="button" class="btn btn-primary waves-effect btn-label waves-light" data-bs-toggle="modal" data-bs-target="#add_new_subject_modal">
-                                    <i class="bx bx-plus label-icon"></i> NEW SUBJECT
+                                <button type="button" class="btn btn-primary waves-effect btn-label waves-light" data-bs-toggle="modal" data-bs-target="#add_new_product_type_modal">
+                                    <i class="bx bx-plus label-icon"></i> NEW PRODUCT TYPE
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Add new subject modal -->
-                    <div class="modal fade" id="add_new_subject_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+                    <!-- Modal: Add new product_type -->
+                    <div class="modal fade" id="add_new_product_type_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
                         <div class="modal-dialog modal-lg modal-dialog-centered">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title">ADD NEW SUBJECT</h5>
+                                    <h5 class="modal-title">ADD NEW PRODUCT TYPE</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="NEW_SUBJECT_CREATE_FORM">
+                                    <form id="NEW_PRODUCT_TYPE_CREATE_FORM">
                                         @csrf
                                         <div class="row">
                                             <div class="col-lg-6 mt-2">
-                                                <label>SUBJECT <span class="text-danger">*</span></label>
+                                                <label>PRODUCT TYPE NAME <span class="text-danger">*</span></label>
                                                 <input type="text" name="NAME" id="NAME" class="form-control" required>
                                             </div>
                                             <div class="col-lg-3 mt-2">
-                                                <div id="NEW_SUBJECT_CREATE_FORM_BTN" style="margin-top: 27px;">
+                                                <div id="NEW_PRODUCT_TYPE_CREATE_FORM_BTN" style="margin-top: 27px;">
                                                     <button class="btn btn-primary w-100" type="submit">SAVE</button>
                                                 </div>
                                             </div>
@@ -125,10 +125,10 @@
                         <div class="card-header bg-transparent border-bottom">
                             <div class="d-flex flex-wrap align-items-start">
                                 <div class="me-2">
-                                    <h5 class="card-title mt-2 text-primary">SUBJECT DETAILS</h5>
+                                    <h5 class="card-title mt-2 text-primary">PRODUCT TYPE DETAILS</h5>
                                 </div>
                                 <div class="ms-auto">
-                                    <form action="{{url('/')}}/get_subject_result_table" method="post">
+                                    <form action="{{url('/')}}/get_product_type_result_table" method="post">
                                         @csrf
                                         <input type="hidden" name="DOWNLOAD" value="YES">
                                         <button type="submit" class="btn btn-success btn-sm">
@@ -138,13 +138,12 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="card-body">
                             <div class="table-responsive">
                                 <table id="result_table" class="table table-sm">
                                     <thead>
                                         <tr>
-                                            <th style="white-space: nowrap;">SUBJECT <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                                            <th style="white-space: nowrap;">PRODUCT TYPE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">CREATED DATE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">CREATED BY <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">UPDATED DATE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
@@ -165,16 +164,16 @@
         </div>
     </div>
 
-    <!-- Edit subject modal -->
-    <div class="modal fade" id="edit_subject_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <!-- Modal: Edit product_type -->
+    <div class="modal fade" id="edit_product_type_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">EDIT SUBJECT DETAILS</h5>
+                    <h5 class="modal-title">EDIT PRODUCT TYPE DETAILS</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div id="LOAD_EDIT_SUBJECT_VIEW"></div>
+                    <div id="LOAD_EDIT_PRODUCT_TYPE_VIEW"></div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
@@ -198,7 +197,7 @@
             }
 
             var table = $('#result_table').DataTable({
-                serverSide: false,
+                serverSide: false, // load all data so filters see all values
                 processing: true,
                 orderCellsTop: true,
                 columnDefs: [{
@@ -206,14 +205,14 @@
                     targets: "_all"
                 }],
                 language: {
-                    processing: '<i class="bx bx-loader bx-spin h1 align-middle me-2 text-primary"></i>'
+                    processing: '<i class="bx bx-loader bx-spin h1 align-middle me-2 text-primary"></i>',
                 },
                 ajax: {
                     type: "POST",
                     headers: {
                         'X-CSRF-TOKEN': "{{csrf_token()}}"
                     },
-                    url: "{{url('/')}}/get_subject_result_table",
+                    url: "{{url('/')}}/get_product_type_result_table",
                     data: {
                         DOWNLOAD: 'NO'
                     },
@@ -221,11 +220,11 @@
                 },
                 order: [],
                 columns: [{
-                        data: 'ms_name',
+                        data: 'mpt_name',
                         render: renderNA
                     },
                     {
-                        data: 'ms_inserted_date',
+                        data: 'mpt_inserted_date',
                         render: renderNA
                     },
                     {
@@ -233,7 +232,7 @@
                         render: renderNA
                     },
                     {
-                        data: 'ms_updated_date',
+                        data: 'mpt_updated_date',
                         render: renderNA
                     },
                     {
@@ -241,19 +240,19 @@
                         render: renderNA
                     },
                     {
-                        data: 'ms_is_active',
+                        data: 'mpt_is_active',
                         render: d => d == '1' ?
                             '<span class="badge badge-pill badge-soft-success font-size-11">Active</span>' : '<span class="badge badge-pill badge-soft-danger font-size-11">In-Active</span>'
                     },
                     {
-                        data: 'ms_id',
+                        data: 'mpt_id',
                         render: d => `<button class="btn btn-primary btn-sm"
                                 data-bs-toggle="modal"
-                                data-bs-target="#edit_subject_modal"
+                                data-bs-target="#edit_product_type_modal"
                                 onclick="ajax_action(
-                                    '{{ url('/') }}/load_edit_subject_view',
-                                    'LOAD_EDIT_SUBJECT',
-                                    JSON.stringify({ SUBJECT_ID: ${d} }),
+                                    '{{ url('/') }}/load_edit_product_type_view',
+                                    'LOAD_EDIT_PRODUCT_TYPE',
+                                    JSON.stringify({ PRODUCT_TYPE_ID: ${d} }),
                                     '{{ csrf_token() }}'
                                 )">EDIT</button>`
                     }
@@ -262,17 +261,19 @@
                     var api = this.api();
 
                     $('#result_table thead th').each(function(i) {
-                        // skip ACTION col (index 4)
+                        // skip ACTION column (index 4)
                         if (i === 4) return;
 
                         var $th = $(this);
                         var dropdown = $('<div class="dropdown-filter"></div>');
 
-                        // attach to body so it doesn't get clipped by scroll container
+                        // attach dropdown to body so it isn't clipped by scroll container
                         $('body').append(dropdown);
 
+                        // Search box
                         var searchBox = $('<input type="text" placeholder="Search...">').appendTo(dropdown);
 
+                        // Select/Deselect all
                         var actions = $('<div class="actions"></div>').prependTo(dropdown);
                         $('<button type="button" class="btn btn-sm btn-light">Select All</button>')
                             .appendTo(actions)
@@ -281,10 +282,12 @@
                             .appendTo(actions)
                             .click(() => dropdown.find('input[type="checkbox"]').prop('checked', false).trigger('change'));
 
+                        // Values
                         api.column(i).data().unique().sort().each(d => {
                             $('<label><input type="checkbox" value="' + d + '"> ' + d + '</label>').appendTo(dropdown);
                         });
 
+                        // Sort options
                         var sortBox = $('<div class="sort-options"></div>').appendTo(dropdown);
                         $('<button class="btn btn-sm btn-outline-secondary">Sort Asc</button>')
                             .appendTo(sortBox)
@@ -296,7 +299,7 @@
                             .appendTo(sortBox)
                             .click(() => api.order([]).draw());
 
-                        // Toggle dropdown + position under filter icon
+                        // Toggle dropdown + position it under the filter icon
                         $th.find('.filter-icon').on('click', function(e) {
                             e.stopPropagation();
                             $('.dropdown-filter').not(dropdown).hide();
@@ -309,8 +312,10 @@
                             }).toggle();
                         });
 
+                        // Keep open when interacting
                         dropdown.on('click', e => e.stopPropagation());
 
+                        // Filtering
                         dropdown.on('change', 'input[type="checkbox"]', function() {
                             var vals = dropdown.find('input:checked').map(function() {
                                 return '^' + $.fn.dataTable.util.escapeRegex(this.value) + '$';
@@ -318,6 +323,7 @@
                             api.column(i).search(vals, true, false).draw();
                         });
 
+                        // Search inside dropdown
                         searchBox.on('keyup', function() {
                             var val = this.value.toLowerCase();
                             dropdown.find('label').each(function() {
@@ -326,6 +332,7 @@
                         });
                     });
 
+                    // Close all dropdowns on outside click
                     $(document).on('click', () => $('.dropdown-filter').hide());
                 }
             });
@@ -333,7 +340,7 @@
 
         $(document).ready(get_table_data);
 
-        // Ajax for add new subject
+        // Ajax for add new product_type
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -341,16 +348,16 @@
                 }
             });
 
-            $('#NEW_SUBJECT_CREATE_FORM').on('submit', function(e) {
+            $('#NEW_PRODUCT_TYPE_CREATE_FORM').on('submit', function(e) {
                 e.preventDefault();
 
 
-                $('#NEW_SUBJECT_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" disabled"><i class="bx bx-loader bx-spin"></i> VERIFYING..</button>');
+                $('#NEW_PRODUCT_TYPE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" disabled"><i class="bx bx-loader bx-spin"></i> VERIFYING..</button>');
 
                 const formData = $(this).serialize();
 
                 $.ajax({
-                    url: "{{ url('/') }}/save_new_subject",
+                    url: "{{ url('/') }}/save_new_product_type",
                     method: "POST",
                     data: formData,
                     dataType: "json",
@@ -360,21 +367,21 @@
                         if (data.success) {
                             Swal.fire('Success!', data.success, 'success').then(() => {
                                 $('#NAME').val('');
-                                document.querySelector('#add_new_subject_modal .btn[data-bs-dismiss="modal"]').click();
+                                document.querySelector('#add_new_product_type_modal .btn[data-bs-dismiss="modal"]').click();
                                 get_table_data();
-                                $('#NEW_SUBJECT_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                                $('#NEW_PRODUCT_TYPE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                             });
                         } else if (data.error) {
                             Swal.fire('Error!', data.error, 'error');
-                            $('#NEW_SUBJECT_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                            $('#NEW_PRODUCT_TYPE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                         } else {
                             Swal.fire('Error!', 'Unexpected response format.', 'error');
-                            $('#NEW_SUBJECT_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                            $('#NEW_PRODUCT_TYPE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                         }
                     },
                     error: function(err) {
                         Swal.fire('Error!', err.responseText || 'Unexpected error', 'error');
-                        $('#NEW_SUBJECT_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                        $('#NEW_PRODUCT_TYPE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
 
                     }
                 });

@@ -27,24 +27,24 @@ class ProductController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-    public function Category_Medium()
+    public function Category_Product_Type()
     {
-        return view('Products/Category_Medium');
+        return view('Products/Category_Product_Type');
     }
 
-    public function get_medium_result_table(Request $request)
+    public function get_product_type_result_table(Request $request)
     {
         $DOWNLOAD = trim($request->input('DOWNLOAD'));
 
         $ProductModel = new ProductModel();
-        $result = $ProductModel->get_mediums();
+        $result = $ProductModel->get_product_types();
 
         if ($DOWNLOAD == 'YES') {
-            $view = (string)view('Products/Download/Medium_Download', [
+            $view = (string)view('Products/Download/Product_Type_Download', [
                 'result' => $result,
             ]);
             header("Content-Type:   application/vnd.ms-excel; charset=utf-8");
-            header("Content-Disposition: attachment; filename=Medium List Download.xls");
+            header("Content-Disposition: attachment; filename=Product_Type List Download.xls");
             header("Expires: 0");
             header("Cache-Control: must-revalidate, post-check=0, pre-check=0");
             header("Cache-Control: private", false);
@@ -56,7 +56,7 @@ class ProductController extends Controller
         }
     }
 
-    public function save_new_medium(Request $request)
+    public function save_new_product_type(Request $request)
     {
         $ValidationModel = new ValidationModel();
         $CommonModel = new CommonModel();
@@ -74,18 +74,18 @@ class ProductController extends Controller
             try {
 
                 $data1 = array(
-                    'mm_status' => 1,
-                    'mm_inserted_date' => date('Y-m-d H:i:s'),
-                    'mm_inserted_by' => session('USER_ID'),
-                    'mm_name' => ucwords($NAME),
-                    'mm_is_active' => 1
+                    'mpt_status' => 1,
+                    'mpt_inserted_date' => date('Y-m-d H:i:s'),
+                    'mpt_inserted_by' => session('USER_ID'),
+                    'mpt_name' => ucwords($NAME),
+                    'mpt_is_active' => 1
                 );
-                $MEDIUM_ID = DB::table('master_medium')->insertGetId($data1);
+                $PRODUCT_TYPE_ID = DB::table('master_product_types')->insertGetId($data1);
 
-                $CommonModel->update_work_log(session('USER_ID'), 'New Medium has been created. Medium ID:' . $MEDIUM_ID);
+                $CommonModel->update_work_log(session('USER_ID'), 'New Product has been created. Product type ID:' . $PRODUCT_TYPE_ID);
 
                 DB::commit();
-                return json_encode(array('success' => 'New Medium has been created.'));
+                return json_encode(array('success' => 'New Product Type has been created.'));
             } catch (\Exception $e) {
                 DB::rollback();
                 return json_encode(array('error' => "An error occurred. Rollback executed. <br> Error: " . $e));
@@ -93,14 +93,14 @@ class ProductController extends Controller
         }
     }
 
-    public function load_edit_medium_view(Request $request)
+    public function load_edit_product_type_view(Request $request)
     {
         $ValidationModel = new ValidationModel();
 
         $error = "";
         $DATA = json_decode(trim($request->input('DATA')));
-        $MEDIUM_ID = $DATA->MEDIUM_ID;
-        if ($ValidationModel->is_invalid_data($MEDIUM_ID)) {
+        $PRODUCT_TYPE_ID = $DATA->PRODUCT_TYPE_ID;
+        if ($ValidationModel->is_invalid_data($PRODUCT_TYPE_ID)) {
             $error .= "- Something went wrong!<br>";
         }
 
@@ -108,22 +108,22 @@ class ProductController extends Controller
             return json_encode(array('error' => $error));
         } else {
             $ProductModel = new ProductModel();
-            $MEDIUM_DETAILS = $ProductModel->get_medium_details_by_id($MEDIUM_ID);
+            $PRODUCT_TYPE_DETAILS = $ProductModel->get_product_type_details_by_id($PRODUCT_TYPE_ID);
 
-            $view = (string)view('Products/Load_Edit_Medium_View', [
-                'MEDIUM_ID' => $MEDIUM_ID,
-                'MEDIUM_DETAILS' => $MEDIUM_DETAILS,
+            $view = (string)view('Products/Load_Edit_Product_Type_View', [
+                'PRODUCT_TYPE_ID' => $PRODUCT_TYPE_ID,
+                'PRODUCT_TYPE_DETAILS' => $PRODUCT_TYPE_DETAILS,
             ]);
             return json_encode(array('result' => $view));
         }
     }
 
-    public function update_medium(Request $request)
+    public function update_product_type(Request $request)
     {
         $ValidationModel = new ValidationModel();
 
         $error = "";
-        $MM_ID = trim($request->input('MM_ID'));
+        $MPT_ID = trim($request->input('MPT_ID'));
         $NAME = trim($request->input('NAME'));
         $STATUS = trim($request->input('STATUS'));
 
@@ -143,19 +143,19 @@ class ProductController extends Controller
                 $CommonModel = new CommonModel();
 
                 $data1 = array(
-                    'mm_updated_date' => date('Y-m-d H:i:s'),
-                    'mm_updated_by' => session('USER_ID'),
-                    'mm_is_active' => $STATUS,
-                    'mm_name' => ucwords($NAME),
+                    'mpt_updated_date' => date('Y-m-d H:i:s'),
+                    'mpt_updated_by' => session('USER_ID'),
+                    'mpt_is_active' => $STATUS,
+                    'mpt_name' => ucwords($NAME),
                 );
-                DB::table('master_medium')
-                    ->where('mm_id', $MM_ID)
+                DB::table('master_product_types')
+                    ->where('mpt_id', $MPT_ID)
                     ->update($data1);
 
-                $CommonModel->update_work_log(session('USER_ID'), 'Medium details has been updated. Medium ID:' . $MM_ID);
+                $CommonModel->update_work_log(session('USER_ID'), 'Product Type details has been updated. Product Type ID:' . $MPT_ID);
 
                 DB::commit();
-                return json_encode(array('success' => 'Medium details has been updated.'));
+                return json_encode(array('success' => 'Product Type details has been updated.'));
             } catch (\Exception $e) {
                 DB::rollback();
                 return json_encode(array('error' => "An error occurred. Rollback executed. <br> Error: " . $e));
@@ -163,12 +163,12 @@ class ProductController extends Controller
         }
     }
 
-    public function Category_Grades()
+    public function Category_Levels()
     {
-        return view('Products/Category_Grades');
+        return view('Products/Category_Levels');
     }
 
-    public function get_grade_result_table(Request $request)
+    public function get_level_result_table(Request $request)
     {
         $DOWNLOAD = trim($request->input('DOWNLOAD'));
 
@@ -176,11 +176,11 @@ class ProductController extends Controller
         $result = $ProductModel->get_gades();
 
         if ($DOWNLOAD == 'YES') {
-            $view = (string)view('Products/Download/Grade_Download', [
+            $view = (string)view('Products/Download/Level_Download', [
                 'result' => $result,
             ]);
             header("Content-Type:   application/vnd.ms-excel; charset=utf-8");
-            header("Content-Disposition: attachment; filename=Grade List Download.xls");
+            header("Content-Disposition: attachment; filename=Level List Download.xls");
             header("Expires: 0");
             header("Cache-Control: must-revalidate, post-check=0, pre-check=0");
             header("Cache-Control: private", false);
@@ -192,7 +192,7 @@ class ProductController extends Controller
         }
     }
 
-    public function save_new_grade(Request $request)
+    public function save_new_level(Request $request)
     {
         $ValidationModel = new ValidationModel();
         $CommonModel = new CommonModel();
@@ -200,7 +200,7 @@ class ProductController extends Controller
         $error = "";
         $NAME = trim($request->input('NAME'));
         if ($ValidationModel->is_invalid_data($NAME)) {
-            $error .= "- Grade cannot be empty<br>";
+            $error .= "- Level cannot be empty<br>";
         }
 
         if (!empty($error)) {
@@ -210,18 +210,18 @@ class ProductController extends Controller
             try {
 
                 $data1 = array(
-                    'mg_status' => 1,
-                    'mg_inserted_date' => date('Y-m-d H:i:s'),
-                    'mg_inserted_by' => session('USER_ID'),
-                    'mg_name' => ucwords($NAME),
-                    'mg_is_active' => 1
+                    'ml_status' => 1,
+                    'ml_inserted_date' => date('Y-m-d H:i:s'),
+                    'ml_inserted_by' => session('USER_ID'),
+                    'ml_name' => ucwords($NAME),
+                    'ml_is_active' => 1
                 );
-                $GRADE_ID = DB::table('master_grades')->insertGetId($data1);
+                $LEVEL_ID = DB::table('master_levels')->insertGetId($data1);
 
-                $CommonModel->update_work_log(session('USER_ID'), 'New Grade has been created. Grade ID:' . $GRADE_ID);
+                $CommonModel->update_work_log(session('USER_ID'), 'New Level has been created. Level ID:' . $LEVEL_ID);
 
                 DB::commit();
-                return json_encode(array('success' => 'New Grade has been created.'));
+                return json_encode(array('success' => 'New Level has been created.'));
             } catch (\Exception $e) {
                 DB::rollback();
                 return json_encode(array('error' => "An error occurred. Rollback executed. <br> Error: " . $e));
@@ -229,14 +229,14 @@ class ProductController extends Controller
         }
     }
 
-    public function load_edit_grade_view(Request $request)
+    public function load_edit_level_view(Request $request)
     {
         $ValidationModel = new ValidationModel();
 
         $error = "";
         $DATA = json_decode(trim($request->input('DATA')));
-        $GRADE_ID = $DATA->GRADE_ID;
-        if ($ValidationModel->is_invalid_data($GRADE_ID)) {
+        $LEVEL_ID = $DATA->LEVEL_ID;
+        if ($ValidationModel->is_invalid_data($LEVEL_ID)) {
             $error .= "- Something went wrong!<br>";
         }
 
@@ -244,22 +244,22 @@ class ProductController extends Controller
             return json_encode(array('error' => $error));
         } else {
             $ProductModel = new ProductModel();
-            $GRADE_DETAILS = $ProductModel->get_grade_details_by_id($GRADE_ID);
+            $LEVEL_DETAILS = $ProductModel->get_level_details_by_id($LEVEL_ID);
 
-            $view = (string)view('Products/Load_Edit_Grade_View', [
-                'GRADE_ID' => $GRADE_ID,
-                'GRADE_DETAILS' => $GRADE_DETAILS,
+            $view = (string)view('Products/Load_Edit_Level_View', [
+                'LEVEL_ID' => $LEVEL_ID,
+                'LEVEL_DETAILS' => $LEVEL_DETAILS,
             ]);
             return json_encode(array('result' => $view));
         }
     }
 
-    public function update_grade(Request $request)
+    public function update_level(Request $request)
     {
         $ValidationModel = new ValidationModel();
 
         $error = "";
-        $MG_ID = trim($request->input('MG_ID'));
+        $ML_ID = trim($request->input('ML_ID'));
         $NAME = trim($request->input('NAME'));
         $STATUS = trim($request->input('STATUS'));
 
@@ -279,19 +279,19 @@ class ProductController extends Controller
                 $CommonModel = new CommonModel();
 
                 $data1 = array(
-                    'mg_updated_date' => date('Y-m-d H:i:s'),
-                    'mg_updated_by' => session('USER_ID'),
-                    'mg_is_active' => $STATUS,
-                    'mg_name' => ucwords($NAME),
+                    'ml_updated_date' => date('Y-m-d H:i:s'),
+                    'ml_updated_by' => session('USER_ID'),
+                    'ml_is_active' => $STATUS,
+                    'ml_name' => ucwords($NAME),
                 );
-                DB::table('master_grades')
-                    ->where('mg_id', $MG_ID)
+                DB::table('master_levels')
+                    ->where('ml_id', $ML_ID)
                     ->update($data1);
 
-                $CommonModel->update_work_log(session('USER_ID'), 'Grade details has been updated. Grade ID:' . $MG_ID);
+                $CommonModel->update_work_log(session('USER_ID'), 'Level details has been updated. Level ID:' . $ML_ID);
 
                 DB::commit();
-                return json_encode(array('success' => 'Grade details has been updated.'));
+                return json_encode(array('success' => 'Level details has been updated.'));
             } catch (\Exception $e) {
                 DB::rollback();
                 return json_encode(array('error' => "An error occurred. Rollback executed. <br> Error: " . $e));
@@ -299,24 +299,24 @@ class ProductController extends Controller
         }
     }
 
-    public function Category_Subjects()
+    public function Category_Tags()
     {
-        return view('Products/Category_Subjects');
+        return view('Products/Category_Tags');
     }
 
-    public function get_subject_result_table(Request $request)
+    public function get_tag_result_table(Request $request)
     {
         $DOWNLOAD = trim($request->input('DOWNLOAD'));
 
         $ProductModel = new ProductModel();
-        $result = $ProductModel->get_subjects();
+        $result = $ProductModel->get_tags();
 
         if ($DOWNLOAD == 'YES') {
-            $view = (string)view('Products/Download/Subject_Download', [
+            $view = (string)view('Products/Download/Tag_Download', [
                 'result' => $result,
             ]);
             header("Content-Type:   application/vnd.ms-excel; charset=utf-8");
-            header("Content-Disposition: attachment; filename=Subject List Download.xls");
+            header("Content-Disposition: attachment; filename=Tag List Download.xls");
             header("Expires: 0");
             header("Cache-Control: must-revalidate, post-check=0, pre-check=0");
             header("Cache-Control: private", false);
@@ -329,7 +329,7 @@ class ProductController extends Controller
     }
 
 
-    public function save_new_subject(Request $request)
+    public function save_new_tag(Request $request)
     {
         $ValidationModel = new ValidationModel();
         $CommonModel = new CommonModel();
@@ -337,7 +337,7 @@ class ProductController extends Controller
         $error = "";
         $NAME = trim($request->input('NAME'));
         if ($ValidationModel->is_invalid_data($NAME)) {
-            $error .= "- Subject cannot be empty<br>";
+            $error .= "- Tag cannot be empty<br>";
         }
 
         if (!empty($error)) {
@@ -347,18 +347,18 @@ class ProductController extends Controller
             try {
 
                 $data1 = array(
-                    'ms_status' => 1,
-                    'ms_inserted_date' => date('Y-m-d H:i:s'),
-                    'ms_inserted_by' => session('USER_ID'),
-                    'ms_name' => ucwords($NAME),
-                    'ms_is_active' => 1
+                    'mt_status' => 1,
+                    'mt_inserted_date' => date('Y-m-d H:i:s'),
+                    'mt_inserted_by' => session('USER_ID'),
+                    'mt_name' => ucwords($NAME),
+                    'mt_is_active' => 1
                 );
-                $SUBJECT_ID = DB::table('master_subjects')->insertGetId($data1);
+                $TAG_ID = DB::table('master_tags')->insertGetId($data1);
 
-                $CommonModel->update_work_log(session('USER_ID'), 'New Subject has been created. Subject ID:' . $SUBJECT_ID);
+                $CommonModel->update_work_log(session('USER_ID'), 'New Tag has been created. Tag ID:' . $TAG_ID);
 
                 DB::commit();
-                return json_encode(array('success' => 'New Subject has been created.'));
+                return json_encode(array('success' => 'New Tag has been created.'));
             } catch (\Exception $e) {
                 DB::rollback();
                 return json_encode(array('error' => "An error occurred. Rollback executed. <br> Error: " . $e));
@@ -366,14 +366,14 @@ class ProductController extends Controller
         }
     }
 
-    public function load_edit_subject_view(Request $request)
+    public function load_edit_tag_view(Request $request)
     {
         $ValidationModel = new ValidationModel();
 
         $error = "";
         $DATA = json_decode(trim($request->input('DATA')));
-        $SUBJECT_ID = $DATA->SUBJECT_ID;
-        if ($ValidationModel->is_invalid_data($SUBJECT_ID)) {
+        $TAG_ID = $DATA->TAG_ID;
+        if ($ValidationModel->is_invalid_data($TAG_ID)) {
             $error .= "- Something went wrong!<br>";
         }
 
@@ -381,17 +381,17 @@ class ProductController extends Controller
             return json_encode(array('error' => $error));
         } else {
             $ProductModel = new ProductModel();
-            $SUBJECT_DETAILS = $ProductModel->get_subject_details_by_id($SUBJECT_ID);
+            $TAG_DETAILS = $ProductModel->get_tag_details_by_id($TAG_ID);
 
-            $view = (string)view('Products/Load_Edit_Subject_View', [
-                'SUBJECT_ID' => $SUBJECT_ID,
-                'SUBJECT_DETAILS' => $SUBJECT_DETAILS,
+            $view = (string)view('Products/Load_Edit_Tag_View', [
+                'TAG_ID' => $TAG_ID,
+                'TAG_DETAILS' => $TAG_DETAILS,
             ]);
             return json_encode(array('result' => $view));
         }
     }
 
-    public function update_subject(Request $request)
+    public function update_tag(Request $request)
     {
         $ValidationModel = new ValidationModel();
 
@@ -401,7 +401,7 @@ class ProductController extends Controller
         $STATUS = trim($request->input('STATUS'));
 
         if ($ValidationModel->is_invalid_data($NAME)) {
-            $error .= "- Subject cannot be empty.<br>";
+            $error .= "- Tag cannot be empty.<br>";
         }
         if ($STATUS == '1' || $STATUS == '0') {
         } else {
@@ -416,19 +416,19 @@ class ProductController extends Controller
                 $CommonModel = new CommonModel();
 
                 $data1 = array(
-                    'ms_updated_date' => date('Y-m-d H:i:s'),
-                    'ms_updated_by' => session('USER_ID'),
-                    'ms_is_active' => $STATUS,
-                    'ms_name' => ucwords($NAME),
+                    'mt_updated_date' => date('Y-m-d H:i:s'),
+                    'mt_updated_by' => session('USER_ID'),
+                    'mt_is_active' => $STATUS,
+                    'mt_name' => ucwords($NAME),
                 );
-                DB::table('master_subjects')
-                    ->where('ms_id', $MS_ID)
+                DB::table('master_tags')
+                    ->where('mt_id', $MS_ID)
                     ->update($data1);
 
-                $CommonModel->update_work_log(session('USER_ID'), 'Subject details has been updated. Grade ID:' . $MS_ID);
+                $CommonModel->update_work_log(session('USER_ID'), 'Tag details has been updated. Level ID:' . $MS_ID);
 
                 DB::commit();
-                return json_encode(array('success' => 'Subject details has been updated.'));
+                return json_encode(array('success' => 'Tag details has been updated.'));
             } catch (\Exception $e) {
                 DB::rollback();
                 return json_encode(array('error' => "An error occurred. Rollback executed. <br> Error: " . $e));
@@ -450,7 +450,7 @@ class ProductController extends Controller
         $NAME = trim($request->input('NAME'));
         $DESCRIPTION = trim($request->input('DESCRIPTION'));
         if ($ValidationModel->is_invalid_data($NAME)) {
-            $error .= "- Subject cannot be empty<br>";
+            $error .= "- Tag cannot be empty<br>";
         }
 
         if ($ValidationModel->is_invalid_data($DESCRIPTION)) {
@@ -630,7 +630,7 @@ class ProductController extends Controller
         $MC_ID = trim($request->input('MC_ID'));
 
         if ($ValidationModel->is_invalid_data($NAME)) {
-            $error .= "- Subject cannot be empty<br>";
+            $error .= "- Tag cannot be empty<br>";
         }
 
         if ($ValidationModel->is_invalid_data($MC_ID)) {
@@ -760,30 +760,30 @@ class ProductController extends Controller
         $ProductModel = new ProductModel();
         $UserModel = new UserModel();
 
-        $MEDIUMS = $ProductModel->get_active_mediums();
-        $GRADES = $ProductModel->get_active_gades();
-        $SUBJECTS = $ProductModel->get_active_subjects();
+        $PRODUCT_TYPES = $ProductModel->get_active_product_types();
+        $LEVELS = $ProductModel->get_active_gades();
+        $TAGS = $ProductModel->get_active_tags();
         $CATEGORIES = $ProductModel->get_active_categories();
-        $PUBLISHERS = $UserModel->get_publishers();
-        $BOOK_FORMATS = $ProductModel->get_book_formats();
+        $SUPPLIERS = $UserModel->get_suppliers();
+        $PACKING_TYPES = $ProductModel->get_book_formats();
 
         return view('Products/Add_New_Product', [
-            'MEDIUMS' => $MEDIUMS,
-            'GRADES' => $GRADES,
-            'SUBJECTS' => $SUBJECTS,
+            'PRODUCT_TYPES' => $PRODUCT_TYPES,
+            'LEVELS' => $LEVELS,
+            'TAGS' => $TAGS,
             'CATEGORIES' => $CATEGORIES,
-            'PUBLISHERS' => $PUBLISHERS,
-            'BOOK_FORMATS' => $BOOK_FORMATS,
+            'SUPPLIERS' => $SUPPLIERS,
+            'PACKING_TYPES' => $PACKING_TYPES,
         ]);
     }
 
-    public function get_sub_categories($MM_ID)
+    public function get_sub_categories($MPT_ID)
     {
         $ProductModel = new ProductModel();
         $search = $_GET['q'];
         $content = array();
 
-        $SUB_CATEGORIES =  $ProductModel->get_sub_category_by_search($search, $MM_ID);
+        $SUB_CATEGORIES =  $ProductModel->get_sub_category_by_search($search, $MPT_ID);
 
         foreach ($SUB_CATEGORIES as $data) {
             $data = array(
@@ -806,10 +806,10 @@ class ProductController extends Controller
 
         $NAME = trim($request->input('NAME'));
         $ISBN = trim($request->input('ISBN'));
-        $AUTHOR = trim($request->input('AUTHOR'));
-        $PUBLISHER_ID = trim($request->input('PUBLISHER_ID'));
-        $MM_ID = trim($request->input('MM_ID'));
-        $MG_ID = $request->input('MG_ID');
+        $BRAND = trim($request->input('BRAND'));
+        $SUPPLIER_ID = trim($request->input('SUPPLIER_ID'));
+        $MPT_ID = trim($request->input('MPT_ID'));
+        $ML_ID = $request->input('ML_ID');
         $MS_ID = $request->input('MS_ID');
         $MC_ID = trim($request->input('MC_ID'));
         $MSC_ID = trim($request->input('MSC_ID'));
@@ -822,17 +822,17 @@ class ProductController extends Controller
             $error .= "- ISBN cannot be empty<br>";
         }
 
-        if ($ValidationModel->is_invalid_data($PUBLISHER_ID)) {
-            $error .= "- Publisher cannot be empty<br>";
+        if ($ValidationModel->is_invalid_data($SUPPLIER_ID)) {
+            $error .= "- Suplier cannot be empty<br>";
         }
-        if ($ValidationModel->is_invalid_data($MM_ID)) {
-            $error .= "- Medium cannot be empty<br>";
+        if ($ValidationModel->is_invalid_data($MPT_ID)) {
+            $error .= "- Product type cannot be empty<br>";
         }
-        if (empty($MG_ID)) {
-            $error .= "- Grades cannot be empty<br>";
+        if (empty($ML_ID)) {
+            $error .= "- Level cannot be empty<br>";
         }
         if (empty($MS_ID)) {
-            $error .= "- Subjects cannot be empty<br>";
+            $error .= "- Tags cannot be empty<br>";
         }
         if ($ValidationModel->is_invalid_data($MC_ID)) {
             $error .= "- Category cannot be empty<br>";
@@ -868,23 +868,23 @@ class ProductController extends Controller
 
             $NAME = trim($request->input('NAME'));
             $ISBN = trim($request->input('ISBN'));
-            $AUTHOR = trim($request->input('AUTHOR'));
+            $BRAND = trim($request->input('BRAND'));
 
-            if ($ValidationModel->is_invalid_data($AUTHOR)) {
-                $AUTHOR = 'N/A';
+            if ($ValidationModel->is_invalid_data($BRAND)) {
+                $BRAND = 'N/A';
             }
 
-            $PUBLISHER_ID = trim($request->input('PUBLISHER_ID'));
-            $MM_ID = trim($request->input('MM_ID'));
-            $MG_ID = $request->input('MG_ID');
+            $SUPPLIER_ID = trim($request->input('SUPPLIER_ID'));
+            $MPT_ID = trim($request->input('MPT_ID'));
+            $ML_ID = $request->input('ML_ID');
             $MS_ID = $request->input('MS_ID');
             $MC_ID = trim($request->input('MC_ID'));
             $MSC_ID = trim($request->input('MSC_ID'));
             $DESCRIPTION = trim($request->input('DESCRIPTION'));
-            $EDITION = trim($request->input('EDITION'));
-            $PUBLICATION_YEAR = trim($request->input('PUBLICATION_YEAR'));
-            $PAGE_COUNT = trim($request->input('PAGE_COUNT'));
-            $FORMAT = trim($request->input('FORMAT'));
+            $MODEL = trim($request->input('MODEL'));
+            $MANUFACTURE_YEAR = trim($request->input('MANUFACTURE_YEAR'));
+            $WEIGHT = trim($request->input('WEIGHT'));
+            $PACKING_TYPE = trim($request->input('PACKING_TYPE'));
 
 
             DB::beginTransaction();
@@ -897,39 +897,30 @@ class ProductController extends Controller
                     'p_is_active' => 1,
                     'p_name' => $NAME,
                     'p_isbn' => $ISBN,
-                    'p_author' => $AUTHOR,
-                    'p_publisher_id' => $PUBLISHER_ID,
-                    'p_mm_id' => $MM_ID,
+                    'p_brand' => $BRAND,
+                    'p_supplier_id' => $SUPPLIER_ID,
+                    'p_mpt_id' => $MPT_ID,
                     'p_mc_id' => $MC_ID,
                     'p_msc_id' => $MSC_ID,
                     'p_description' => $DESCRIPTION,
-                    'p_edition' => $EDITION,
-                    'p_published_year' => $PUBLICATION_YEAR,
-                    'p_page_count' => $PAGE_COUNT,
-                    'p_mbf_id' => $FORMAT,
+                    'p_model' => $MODEL,
+                    'p_manufacture_year' => $MANUFACTURE_YEAR,
+                    'p_weight' => $WEIGHT,
+                    'p_mpact_id' => $PACKING_TYPE,
                 );
                 $PRODUCT_ID = DB::table('products')->insertGetId($data1);
 
-                foreach ($MG_ID as $grade) {
-                    $data2 = array(
-                        'pg_status' => 1,
-                        'pg_inserted_date' => date('Y-m-d H:i:s'),
-                        'pg_inserted_by' => session('USER_ID'),
-                        'pg_p_id' => $PRODUCT_ID,
-                        'pg_mg_id' => $grade,
-                    );
-                    DB::table('product_grades')->insert($data2);
-                }
 
-                foreach ($MS_ID as $subject) {
+
+                foreach ($MS_ID as $tag) {
                     $data3 = array(
-                        'ps_status' => 1,
-                        'ps_inserted_date' => date('Y-m-d H:i:s'),
-                        'ps_inserted_by' => session('USER_ID'),
-                        'ps_p_id' => $PRODUCT_ID,
-                        'ps_ms_id' => $subject,
+                        'pt_status' => 1,
+                        'pt_inserted_date' => date('Y-m-d H:i:s'),
+                        'pt_inserted_by' => session('USER_ID'),
+                        'pt_p_id' => $PRODUCT_ID,
+                        'pt_mt_id' => $tag,
                     );
-                    DB::table('product_subjects')->insert($data3);
+                    DB::table('product_tags')->insert($data3);
                 }
 
                 if ($request->hasFile('COVER_PAGE')) {
@@ -970,8 +961,8 @@ class ProductController extends Controller
         $PRODUCT_ID = base64_decode($PRODUCT_ID);
 
         $PRODUCT_DETAILS = $ProductModel->get_product_details($PRODUCT_ID);
-        $PRODUCT_GRADES = $ProductModel->get_product_grades($PRODUCT_ID);
-        $PRODUCT_SUBJECTS = $ProductModel->get_product_subjects($PRODUCT_ID);
+        $PRODUCT_LEVELS = $ProductModel->get_product_level($PRODUCT_ID);
+        $PRODUCT_TAGS = $ProductModel->get_product_tags($PRODUCT_ID);
         $PRODUCT_AVA_COUNT = $ProductModel->get_product_available_count($PRODUCT_ID);
 
         $TODAY_STOCK_IN_COUNT = $ProductModel->get_product_in_list_count($PRODUCT_ID, date('Y-m-d'));
@@ -980,8 +971,8 @@ class ProductController extends Controller
         return view('Products/Product_Profile', [
             'PRODUCT_ID' => $PRODUCT_ID,
             'PRODUCT_DETAILS' => $PRODUCT_DETAILS,
-            'PRODUCT_GRADES' => $PRODUCT_GRADES,
-            'PRODUCT_SUBJECTS' => $PRODUCT_SUBJECTS,
+            'PRODUCT_LEVELS' => $PRODUCT_LEVELS,
+            'PRODUCT_TAGS' => $PRODUCT_TAGS,
             'TODAY_STOCK_IN_COUNT' => $TODAY_STOCK_IN_COUNT,
             'TODAY_STOCK_OUT_COUNT' => $TODAY_STOCK_OUT_COUNT,
             'PRODUCT_AVA_COUNT' => $PRODUCT_AVA_COUNT,
@@ -997,39 +988,39 @@ class ProductController extends Controller
 
         $PRODUCT_ID = $DATA->PRODUCT_ID;
         $PRODUCT_DETAILS = $ProductModel->get_product_details($PRODUCT_ID);
-        $PRODUCT_GRADES = $ProductModel->get_product_grades($PRODUCT_ID);
-        $PRODUCT_SUBJECTS = $ProductModel->get_product_subjects($PRODUCT_ID);
+        $PRODUCT_LEVELS = $ProductModel->get_product_level($PRODUCT_ID);
+        $PRODUCT_TAGS = $ProductModel->get_product_tags($PRODUCT_ID);
 
-        $PRODUCT_GRADES_IDS = array();
-        foreach ($PRODUCT_GRADES as $DATA) {
-            array_push($PRODUCT_GRADES_IDS, $DATA->mg_id);
+        $PRODUCT_LEVELS_IDS = array();
+        foreach ($PRODUCT_LEVELS as $DATA) {
+            array_push($PRODUCT_LEVELS_IDS, $DATA->ml_id);
         }
 
-        $PRODUCT_SUBJECTS_IDS = array();
-        foreach ($PRODUCT_SUBJECTS as $DATA) {
-            array_push($PRODUCT_SUBJECTS_IDS, $DATA->ms_id);
+        $PRODUCT_TAGS_IDS = array();
+        foreach ($PRODUCT_TAGS as $DATA) {
+            array_push($PRODUCT_TAGS_IDS, $DATA->mt_id);
         }
 
-        $MEDIUMS = $ProductModel->get_active_mediums();
-        $GRADES = $ProductModel->get_active_gades();
-        $SUBJECTS = $ProductModel->get_active_subjects();
+        $PRODUCT_TYPES = $ProductModel->get_active_product_types();
+        $LEVELS = $ProductModel->get_active_gades();
+        $TAGS = $ProductModel->get_active_tags();
         $CATEGORIES = $ProductModel->get_active_categories();
-        $PUBLISHERS = $UserModel->get_publishers();
-        $BOOK_FORMATS = $ProductModel->get_book_formats();
+        $SUPPLIERS = $UserModel->get_suppliers();
+        $PACKING_TYPES = $ProductModel->get_book_formats();
 
         $view = (string)view('Products/Load_Edit_Product_Profile_View', [
             'PRODUCT_ID' => $PRODUCT_ID,
             'PRODUCT_DETAILS' => $PRODUCT_DETAILS,
-            'PRODUCT_GRADES' => $PRODUCT_GRADES,
-            'PRODUCT_SUBJECTS' => $PRODUCT_SUBJECTS,
-            'PRODUCT_GRADES_IDS' => $PRODUCT_GRADES_IDS,
-            'PRODUCT_SUBJECTS_IDS' => $PRODUCT_SUBJECTS_IDS,
-            'MEDIUMS' => $MEDIUMS,
-            'GRADES' => $GRADES,
-            'SUBJECTS' => $SUBJECTS,
+            'PRODUCT_LEVELS' => $PRODUCT_LEVELS,
+            'PRODUCT_TAGS' => $PRODUCT_TAGS,
+            'PRODUCT_LEVELS_IDS' => $PRODUCT_LEVELS_IDS,
+            'PRODUCT_TAGS_IDS' => $PRODUCT_TAGS_IDS,
+            'PRODUCT_TYPES' => $PRODUCT_TYPES,
+            'LEVELS' => $LEVELS,
+            'TAGS' => $TAGS,
             'CATEGORIES' => $CATEGORIES,
-            'PUBLISHERS' => $PUBLISHERS,
-            'BOOK_FORMATS' => $BOOK_FORMATS,
+            'SUPPLIERS' => $SUPPLIERS,
+            'PACKING_TYPES' => $PACKING_TYPES,
         ]);
         return json_encode(array('result' => $view));
     }
@@ -1047,22 +1038,22 @@ class ProductController extends Controller
             $NAME = trim($request->input('NAME'));
             $ISBN = trim($request->input('ISBN'));
 
-            $AUTHOR = trim($request->input('AUTHOR'));
-            if ($ValidationModel->is_invalid_data($AUTHOR)) {
-                $AUTHOR = 'N/A';
+            $BRAND = trim($request->input('BRAND'));
+            if ($ValidationModel->is_invalid_data($BRAND)) {
+                $BRAND = 'N/A';
             }
 
-            $PUBLISHER_ID = trim($request->input('PUBLISHER_ID'));
-            $MM_ID = trim($request->input('MM_ID'));
-            $MG_ID = $request->input('MG_ID');
+            $SUPPLIER_ID = trim($request->input('SUPPLIER_ID'));
+            $MPT_ID = trim($request->input('MPT_ID'));
+            $ML_ID = $request->input('ML_ID');
             $MS_ID = $request->input('MS_ID');
             $MC_ID = trim($request->input('MC_ID'));
             $MSC_ID = trim($request->input('MSC_ID'));
             $DESCRIPTION = trim($request->input('DESCRIPTION'));
-            $EDITION = trim($request->input('EDITION'));
-            $PUBLICATION_YEAR = trim($request->input('PUBLICATION_YEAR'));
-            $PAGE_COUNT = trim($request->input('PAGE_COUNT'));
-            $FORMAT = trim($request->input('FORMAT'));
+            $MODEL = trim($request->input('MODEL'));
+            $MANUFACTURE_YEAR = trim($request->input('MANUFACTURE_YEAR'));
+            $WEIGHT = trim($request->input('WEIGHT'));
+            $PACKING_TYPE = trim($request->input('PACKING_TYPE'));
 
             DB::beginTransaction();
             try {
@@ -1073,16 +1064,16 @@ class ProductController extends Controller
                     'p_is_active' => $ACTIVE_STATUS == 'ACTIVE' ? 1 : 0,
                     'p_name' => ucwords($NAME),
                     'p_isbn' => $ISBN,
-                    'p_author' => ucwords($AUTHOR),
-                    'p_publisher_id' => $PUBLISHER_ID,
-                    'p_mm_id' => $MM_ID,
+                    'p_brand' => ucwords($BRAND),
+                    'p_supplier_id' => $SUPPLIER_ID,
+                    'p_mpt_id' => $MPT_ID,
                     'p_mc_id' => $MC_ID,
                     'p_msc_id' => $MSC_ID,
                     'p_description' => $DESCRIPTION,
-                    'p_edition' => $EDITION,
-                    'p_published_year' => $PUBLICATION_YEAR,
-                    'p_page_count' => $PAGE_COUNT,
-                    'p_mbf_id' => $FORMAT,
+                    'p_model' => $MODEL,
+                    'p_manufacture_year' => $MANUFACTURE_YEAR,
+                    'p_weight' => $WEIGHT,
+                    'p_mpact_id' => $PACKING_TYPE,
                 );
                 DB::table('products')
                     ->where('p_id', $P_ID)
@@ -1090,43 +1081,43 @@ class ProductController extends Controller
 
 
                 $data2 = array(
-                    'pg_status' => 0,
-                    'pg_updated_date' => date('Y-m-d H:i:s'),
-                    'pg_updated_by' => session('USER_ID'),
+                    'pl_status' => 0,
+                    'pl_updated_date' => date('Y-m-d H:i:s'),
+                    'pl_updated_by' => session('USER_ID'),
                 );
-                DB::table('product_grades')
-                    ->where('pg_p_id', $P_ID)
+                DB::table('product_level')
+                    ->where('pl_p_id', $P_ID)
                     ->update($data2);
 
-                foreach ($MG_ID as $grade) {
+                foreach ($ML_ID as $level) {
                     $data3 = array(
-                        'pg_status' => 1,
-                        'pg_inserted_date' => date('Y-m-d H:i:s'),
-                        'pg_inserted_by' => session('USER_ID'),
-                        'pg_p_id' => $P_ID,
-                        'pg_mg_id' => $grade,
+                        'pl_status' => 1,
+                        'pl_inserted_date' => date('Y-m-d H:i:s'),
+                        'pl_inserted_by' => session('USER_ID'),
+                        'pl_p_id' => $P_ID,
+                        'pl_ml_id' => $level,
                     );
-                    DB::table('product_grades')->insert($data3);
+                    DB::table('product_level')->insert($data3);
                 }
 
                 $data4 = array(
-                    'ps_status' => 0,
-                    'ps_updated_date' => date('Y-m-d H:i:s'),
-                    'ps_updated_by' => session('USER_ID'),
+                    'pt_status' => 0,
+                    'pt_updated_date' => date('Y-m-d H:i:s'),
+                    'pt_updated_by' => session('USER_ID'),
                 );
-                DB::table('product_subjects')
-                    ->where('ps_p_id', $P_ID)
+                DB::table('product_tags')
+                    ->where('pt_p_id', $P_ID)
                     ->update($data4);
 
-                foreach ($MS_ID as $subject) {
+                foreach ($MS_ID as $tag) {
                     $data5 = array(
-                        'ps_status' => 1,
-                        'ps_inserted_date' => date('Y-m-d H:i:s'),
-                        'ps_inserted_by' => session('USER_ID'),
-                        'ps_p_id' => $P_ID,
-                        'ps_ms_id' => $subject,
+                        'pt_status' => 1,
+                        'pt_inserted_date' => date('Y-m-d H:i:s'),
+                        'pt_inserted_by' => session('USER_ID'),
+                        'pt_p_id' => $P_ID,
+                        'pt_mt_id' => $tag,
                     );
-                    DB::table('product_subjects')->insert($data5);
+                    DB::table('product_tags')->insert($data5);
                 }
 
 

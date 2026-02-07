@@ -72,58 +72,58 @@
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">ISBN</label>
+                                            <label class="col-md-2 col-form-label">SKU</label>
                                             <div class="col-md-10">
                                                 <input type="text" name="ISBN" id="ISBN" class="form-control">
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">AUTHOR</label>
+                                            <label class="col-md-2 col-form-label">BRAND</label>
                                             <div class="col-md-10">
-                                                <input type="text" name="AUTHOR" id="AUTHOR" class="form-control">
+                                                <input type="text" name="BRAND" id="BRAND" class="form-control">
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">PUBLISHER</label>
+                                            <label class="col-md-2 col-form-label">SUPPLIER</label>
                                             <div class="col-md-10">
-                                                <select name="PUBLISHER_ID" id="PUBLISHER_ID" class="form-control select2" width="100%">
+                                                <select name="SUPPLIER_ID" id="SUPPLIER_ID" class="form-control select2" width="100%">
                                                     <option value="" hidden selected disabled>Choose..</option>
-                                                    @foreach($PUBLISHERS as $PUBLISHER)
-                                                    <option value="{{$PUBLISHER->o_id}}">{{$PUBLISHER->o_business_name}} ({{$PUBLISHER->o_name}})</option>
+                                                    @foreach($SUPPLIERS as $SUPPLIER)
+                                                    <option value="{{$SUPPLIER->o_id}}">{{$SUPPLIER->o_business_name}} ({{$SUPPLIER->o_name}})</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">MEDIUM</label>
+                                            <label class="col-md-2 col-form-label">PRODUCT TYPE</label>
                                             <div class="col-md-10">
-                                                <select name="MM_ID" id="MM_ID" class="form-control select2" width="100%">
+                                                <select name="MPT_ID" id="MPT_ID" class="form-control select2" width="100%">
                                                     <option value="" hidden selected disabled>Choose..</option>
-                                                    @foreach($MEDIUMS as $MEDIUM)
-                                                    <option value="{{$MEDIUM->mm_id}}">{{$MEDIUM->mm_name}}</option>
+                                                    @foreach($PRODUCT_TYPES as $PRODUCT_TYPE)
+                                                    <option value="{{$PRODUCT_TYPE->mpt_id}}">{{$PRODUCT_TYPE->mpt_name}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">GRADES</label>
+                                            <label class="col-md-2 col-form-label">LEVELS</label>
                                             <div class="col-md-10">
-                                                <div id="selectGrades">
-                                                    <select class="select2 form-select select2-multiple" multiple="multiple" id="MG_ID" data-placeholder="Choose ..." style="width:100%" name="MG_ID[]">
-                                                        @foreach($GRADES as $DATA)
-                                                        <option value="{{ $DATA->mg_id }}">{{ $DATA->mg_name }}</option>
+                                                <div id="selectLevels">
+                                                    <select class="select2 form-select select2-multiple" multiple="multiple" id="ML_ID" data-placeholder="Choose ..." style="width:100%" name="ML_ID[]">
+                                                        @foreach($LEVELS as $DATA)
+                                                        <option value="{{ $DATA->ml_id }}">{{ $DATA->ml_name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">SUBJECTS</label>
+                                            <label class="col-md-2 col-form-label">TAGS</label>
                                             <div class="col-md-10">
-                                                <div id="selectSubjects">
+                                                <div id="selectTags">
                                                     <select class="select2 form-select select2-multiple" multiple="multiple" id="MS_ID" data-placeholder="Choose ..." style="width:100%" name="MS_ID[]">
-                                                        @foreach($SUBJECTS as $DATA)
-                                                        <option value="{{ $DATA->ms_id }}">{{ $DATA->ms_name }}</option>
+                                                        @foreach($TAGS as $DATA)
+                                                        <option value="{{ $DATA->mt_id }}">{{ $DATA->mt_name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -169,15 +169,15 @@
                                     <div class="card-body">
 
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">EDITION</label>
+                                            <label class="col-md-2 col-form-label">MODEL</label>
                                             <div class="col-md-10">
-                                                <input type="text" name="EDITION" id="EDITION" class="form-control">
+                                                <input type="text" name="MODEL" id="MODEL" class="form-control">
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">PUB. YEAR</label>
+                                            <label class="col-md-2 col-form-label">MANUFACTURE YEAR</label>
                                             <div class="col-md-10">
-                                                <select name="PUBLICATION_YEAR" id="PUBLICATION_YEAR" class="form-select">
+                                                <select name="MANUFACTURE_YEAR" id="MANUFACTURE_YEAR" class="form-select">
                                                     <option value="">Select Year</option>
                                                     <?php for ($y = date("Y"); $y >= 1900; $y--) : ?>
                                                         <option value="<?= $y ?>"><?= $y ?></option>
@@ -186,18 +186,18 @@
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">PAGE COUNT</label>
+                                            <label class="col-md-2 col-form-label">UNIT SIZE / WEIGHT</label>
                                             <div class="col-md-10">
-                                                <input type="number" name="PAGE_COUNT" id="PAGE_COUNT" class="form-control">
+                                                <input type="text" name="WEIGHT" id="WEIGHT" class="form-control">
                                             </div>
                                         </div>
                                         <div class="row mb-2">
-                                            <label class="col-md-2 col-form-label">FORMAT</label>
+                                            <label class="col-md-2 col-form-label">PACKING TYPE</label>
                                             <div class="col-md-10">
-                                                <select name="FORMAT" id="FORMAT" class="form-select">
+                                                <select name="PACKING_TYPE" id="PACKING_TYPE" class="form-select">
                                                     <option value="" disabled hidden selected>Choose ...</option>
-                                                    @foreach($BOOK_FORMATS as $FORMAT)
-                                                    <option value="{{$FORMAT->mbf_id}}">{{$FORMAT->mbf_name}}</option>
+                                                    @foreach($PACKING_TYPES as $FORMAT)
+                                                    <option value="{{$FORMAT->mpact_id}}">{{$FORMAT->mpact_name}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -218,7 +218,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-xl-12">
-                                                <label for="">COVER PAGE</label>
+                                                <label for="">IMAGE</label>
                                                 <input type="file" name="COVER_PAGE" id="COVER_PAGE" class="form-control">
                                             </div>
                                         </div>

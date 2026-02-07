@@ -171,7 +171,7 @@ class UserModel extends Model
         return  $data;
     }
 
-    public function get_publishers()
+    public function get_suppliers()
     {
         $data = DB::table('organizations')
             ->join('organization_types', function ($join) {

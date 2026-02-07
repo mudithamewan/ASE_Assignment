@@ -10,10 +10,10 @@
         <tbody>
             @foreach($result as $data)
             <tr>
-                <td>{{$data->mm_inserted_date}}</td>
+                <td>{{$data->mpt_inserted_date}}</td>
                 <td>{{$data->su_name}} ({{$data->su_nic}})</td>
-                <td>{{$data->mm_name}}</td>
-                <td>{{$data->mm_is_active == 1 ? 'ACTIVE':'INACTIVE'}}</td>
+                <td>{{$data->mpt_name}}</td>
+                <td>{{$data->mpt_is_active == 1 ? 'ACTIVE':'INACTIVE'}}</td>
             </tr>
             @endforeach
         </tbody>

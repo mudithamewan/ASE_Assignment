@@ -105,7 +105,7 @@
                                     <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#approval_view_{{$AA_ID}}">APPROVAL</button>
                                     @endif
                                     <script>
-                                        // Ajax for add grade
+                                        // Ajax for add level
                                         $(document).ready(function() {
                                             $('#APPROVAL_FORM').on('submit', function(e) {
                                                 e.preventDefault();
@@ -141,7 +141,7 @@
                                         </div>
                                     </form>
                                     <script>
-                                        // Ajax for add grade
+                                        // Ajax for add level
                                         $(document).ready(function() {
                                             $('#COLLECT_FORM').on('submit', function(e) {
                                                 e.preventDefault();
@@ -267,7 +267,7 @@
                                                     <th colspan="7" class="p-3">{{strtoupper($ITEM->o_business_name)}} ({{$ITEM->o_br_number}})</th>
                                                 </tr>
                                                 <tr style="background-color: #f8f9fa;">
-                                                    <th>ISBN</th>
+                                                    <th>SKU</th>
                                                     <th>PRODUCT</th>
                                                     <th>CATEGORY</th>
                                                     <th>REQUESTED QTY</th>
@@ -320,7 +320,7 @@
                                     <div class="table-responsive order-table-scroll">
                                         <table class="table table-bordered table-sm">
                                             <tr class="table-light">
-                                                <th>ISBN</th>
+                                                <th>SKU</th>
                                                 <th>PRODUCT</th>
                                                 <th>CATEGORY</th>
                                                 <th>QTY</th>
@@ -505,7 +505,7 @@
                         $('.edit_view_item').hide();
                     }
                 }
-                // Ajax for add grade
+                // Ajax for add level
                 $(document).ready(function() {
                     $('#ORDER_EDIT_FORM').on('submit', function(e) {
                         e.preventDefault();

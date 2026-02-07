@@ -64,7 +64,7 @@
             <tr>
                 <th>PRODUCT CODE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                 <th>NAME <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
-                <th>ISBN <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                <th>SKU <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                 <th>SELLING PRICE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                 <th>WAREHOUSE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                 <th>AVAILABLE QUANTITY <span class="filter-icon"><i class="bx bx-filter"></i></span></th>

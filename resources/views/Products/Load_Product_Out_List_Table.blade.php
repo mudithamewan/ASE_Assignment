@@ -64,7 +64,7 @@
         <thead>
             <tr>
                 <th style="white-space: nowrap;">PRODUCT NAME <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
-                <th style="white-space: nowrap;">ISBN <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                <th style="white-space: nowrap;">SKU <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                 <th style="white-space: nowrap;">UNIT SELLING AMOUNT <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                 <th style="white-space: nowrap;">FROM <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                 <th style="white-space: nowrap;">QTY <span class="filter-icon"><i class="bx bx-filter"></i></span></th>

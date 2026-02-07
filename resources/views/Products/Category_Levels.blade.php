@@ -80,70 +80,32 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                                <h4 class="mb-sm-0 font-size-18">Medium Manager</h4>
-
-                                <button type="button" class="btn btn-primary waves-effect btn-label waves-light" data-bs-toggle="modal" data-bs-target="#add_new_medium_modal">
-                                    <i class="bx bx-plus label-icon"></i> NEW MEDIUM
+                                <h4 class="mb-sm-0 font-size-18">Levels Manager</h4>
+                                <button type="button" class="btn btn-primary waves-effect btn-label waves-light" data-bs-toggle="modal" data-bs-target="#add_new_level_modal">
+                                    <i class="bx bx-plus label-icon"></i> NEW LEVEL
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Modal: Add new medium -->
-                    <div class="modal fade" id="add_new_medium_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
-                        <div class="modal-dialog modal-lg modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title">ADD NEW MEDIUM</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <form id="NEW_MEDIUM_CREATE_FORM">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-lg-6 mt-2">
-                                                <label>MEDIUM NAME <span class="text-danger">*</span></label>
-                                                <input type="text" name="NAME" id="NAME" class="form-control" required>
-                                            </div>
-                                            <div class="col-lg-3 mt-2">
-                                                <div id="NEW_MEDIUM_CREATE_FORM_BTN" style="margin-top: 27px;">
-                                                    <button class="btn btn-primary w-100" type="submit">SAVE</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Table -->
-                    <div class="card mt-3">
-                        <div class="card-header bg-transparent border-bottom">
-                            <div class="d-flex flex-wrap align-items-start">
-                                <div class="me-2">
-                                    <h5 class="card-title mt-2 text-primary">MEDIUM DETAILS</h5>
-                                </div>
-                                <div class="ms-auto">
-                                    <form action="{{url('/')}}/get_medium_result_table" method="post">
-                                        @csrf
-                                        <input type="hidden" name="DOWNLOAD" value="YES">
-                                        <button type="submit" class="btn btn-success btn-sm">
-                                            <i class="bx bx-download font-size-16 align-middle me-2"></i> Download
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
+                    <!-- Levels Table -->
+                    <div class="card">
+                        <div class="card-header bg-transparent border-bottom d-flex justify-content-between">
+                            <h5 class="card-title mt-2 text-primary">LEVEL DETAILS</h5>
+                            <form action="{{url('/')}}/get_level_result_table" method="post">
+                                @csrf
+                                <input type="hidden" name="DOWNLOAD" value="YES">
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    <i class="bx bx-download font-size-16 align-middle me-2"></i> Download
+                                </button>
+                            </form>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
                                 <table id="result_table" class="table table-sm">
                                     <thead>
                                         <tr>
-                                            <th style="white-space: nowrap;">MEDIUM <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                                            <th style="white-space: nowrap;">LEVEL <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">CREATED DATE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">CREATED BY <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">UPDATED DATE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
@@ -164,20 +126,48 @@
         </div>
     </div>
 
-    <!-- Modal: Edit medium -->
-    <div class="modal fade" id="edit_medium_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <!-- Add Level Modal -->
+    <div class="modal fade" id="add_new_level_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">EDIT MEDIUM DETAILS</h5>
+                    <h5 class="modal-title">ADD NEW LEVEL</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div id="LOAD_EDIT_MEDIUM_VIEW"></div>
+                    <form id="NEW_LEVEL_CREATE_FORM">
+                        @csrf
+                        <div class="row">
+                            <div class="col-lg-6 mt-2">
+                                <label>LEVEL <span class="text-danger">*</span></label>
+                                <input type="text" name="NAME" id="NAME" class="form-control" required>
+                            </div>
+                            <div class="col-lg-3 mt-2">
+                                <div id="NEW_LEVEL_CREATE_FORM_BTN" style="margin-top: 27px;">
+                                    <button class="btn btn-primary w-100" type="submit">SAVE</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Level Modal -->
+    <div class="modal fade" id="edit_level_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">EDIT LEVEL DETAILS</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
+                <div class="modal-body">
+                    <div id="LOAD_EDIT_LEVEL_VIEW"></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button></div>
             </div>
         </div>
     </div>
@@ -197,22 +187,14 @@
             }
 
             var table = $('#result_table').DataTable({
-                serverSide: false, // load all data so filters see all values
                 processing: true,
-                orderCellsTop: true,
-                columnDefs: [{
-                    orderable: true,
-                    targets: "_all"
-                }],
-                language: {
-                    processing: '<i class="bx bx-loader bx-spin h1 align-middle me-2 text-primary"></i>',
-                },
+                serverSide: false, // load all data at once
                 ajax: {
                     type: "POST",
                     headers: {
                         'X-CSRF-TOKEN': "{{csrf_token()}}"
                     },
-                    url: "{{url('/')}}/get_medium_result_table",
+                    url: "{{url('/')}}/get_level_result_table",
                     data: {
                         DOWNLOAD: 'NO'
                     },
@@ -220,11 +202,11 @@
                 },
                 order: [],
                 columns: [{
-                        data: 'mm_name',
+                        data: 'ml_name',
                         render: renderNA
                     },
                     {
-                        data: 'mm_inserted_date',
+                        data: 'ml_inserted_date',
                         render: renderNA
                     },
                     {
@@ -232,7 +214,7 @@
                         render: renderNA
                     },
                     {
-                        data: 'mm_updated_date',
+                        data: 'ml_updated_date',
                         render: renderNA
                     },
                     {
@@ -240,21 +222,19 @@
                         render: renderNA
                     },
                     {
-                        data: 'mm_is_active',
+                        data: 'ml_is_active',
                         render: d => d == '1' ?
                             '<span class="badge badge-pill badge-soft-success font-size-11">Active</span>' : '<span class="badge badge-pill badge-soft-danger font-size-11">In-Active</span>'
                     },
                     {
-                        data: 'mm_id',
+                        data: 'ml_id',
                         render: d => `<button class="btn btn-primary btn-sm"
-                                data-bs-toggle="modal"
-                                data-bs-target="#edit_medium_modal"
-                                onclick="ajax_action(
-                                    '{{ url('/') }}/load_edit_medium_view',
-                                    'LOAD_EDIT_MEDIUM',
-                                    JSON.stringify({ MEDIUM_ID: ${d} }),
-                                    '{{ csrf_token() }}'
-                                )">EDIT</button>`
+                        data-bs-toggle="modal" data-bs-target="#edit_level_modal"
+                        onclick="ajax_action(
+                            '{{ url('/') }}/load_edit_level_view',
+                            'LOAD_EDIT_LEVEL',
+                            JSON.stringify({ LEVEL_ID: ${d} }),
+                            '{{ csrf_token() }}')">EDIT</button>`
                     }
                 ],
                 initComplete: function() {
@@ -267,13 +247,13 @@
                         var $th = $(this);
                         var dropdown = $('<div class="dropdown-filter"></div>');
 
-                        // attach dropdown to body so it isn't clipped by scroll container
+                        // Attach dropdown to body (not th) so it won't be clipped
                         $('body').append(dropdown);
 
                         // Search box
                         var searchBox = $('<input type="text" placeholder="Search...">').appendTo(dropdown);
 
-                        // Select/Deselect all
+                        // Select/Deselect
                         var actions = $('<div class="actions"></div>').prependTo(dropdown);
                         $('<button type="button" class="btn btn-sm btn-light">Select All</button>')
                             .appendTo(actions)
@@ -282,12 +262,12 @@
                             .appendTo(actions)
                             .click(() => dropdown.find('input[type="checkbox"]').prop('checked', false).trigger('change'));
 
-                        // Values
-                        api.column(i).data().unique().sort().each(d => {
+                        // Populate all unique values
+                        api.column(i).data().unique().sort().each(function(d) {
                             $('<label><input type="checkbox" value="' + d + '"> ' + d + '</label>').appendTo(dropdown);
                         });
 
-                        // Sort options
+                        // Sort buttons
                         var sortBox = $('<div class="sort-options"></div>').appendTo(dropdown);
                         $('<button class="btn btn-sm btn-outline-secondary">Sort Asc</button>')
                             .appendTo(sortBox)
@@ -299,7 +279,7 @@
                             .appendTo(sortBox)
                             .click(() => api.order([]).draw());
 
-                        // Toggle dropdown + position it under the filter icon
+                        // Toggle dropdown + position it
                         $th.find('.filter-icon').on('click', function(e) {
                             e.stopPropagation();
                             $('.dropdown-filter').not(dropdown).hide();
@@ -312,10 +292,12 @@
                             }).toggle();
                         });
 
-                        // Keep open when interacting
-                        dropdown.on('click', e => e.stopPropagation());
+                        // Keep open
+                        dropdown.on('click', function(e) {
+                            e.stopPropagation();
+                        });
 
-                        // Filtering
+                        // Checkbox filtering
                         dropdown.on('change', 'input[type="checkbox"]', function() {
                             var vals = dropdown.find('input:checked').map(function() {
                                 return '^' + $.fn.dataTable.util.escapeRegex(this.value) + '$';
@@ -332,7 +314,7 @@
                         });
                     });
 
-                    // Close all dropdowns on outside click
+                    // Outside click hides dropdown
                     $(document).on('click', () => $('.dropdown-filter').hide());
                 }
             });
@@ -340,7 +322,7 @@
 
         $(document).ready(get_table_data);
 
-        // Ajax for add new medium
+        // Ajax for add new level
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -348,16 +330,16 @@
                 }
             });
 
-            $('#NEW_MEDIUM_CREATE_FORM').on('submit', function(e) {
+            $('#NEW_LEVEL_CREATE_FORM').on('submit', function(e) {
                 e.preventDefault();
 
 
-                $('#NEW_MEDIUM_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" disabled"><i class="bx bx-loader bx-spin"></i> VERIFYING..</button>');
+                $('#NEW_LEVEL_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" disabled"><i class="bx bx-loader bx-spin"></i> VERIFYING..</button>');
 
                 const formData = $(this).serialize();
 
                 $.ajax({
-                    url: "{{ url('/') }}/save_new_medium",
+                    url: "{{ url('/') }}/save_new_level",
                     method: "POST",
                     data: formData,
                     dataType: "json",
@@ -367,21 +349,21 @@
                         if (data.success) {
                             Swal.fire('Success!', data.success, 'success').then(() => {
                                 $('#NAME').val('');
-                                document.querySelector('#add_new_medium_modal .btn[data-bs-dismiss="modal"]').click();
+                                document.querySelector('#add_new_level_modal .btn[data-bs-dismiss="modal"]').click();
                                 get_table_data();
-                                $('#NEW_MEDIUM_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                                $('#NEW_LEVEL_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                             });
                         } else if (data.error) {
                             Swal.fire('Error!', data.error, 'error');
-                            $('#NEW_MEDIUM_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                            $('#NEW_LEVEL_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                         } else {
                             Swal.fire('Error!', 'Unexpected response format.', 'error');
-                            $('#NEW_MEDIUM_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                            $('#NEW_LEVEL_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                         }
                     },
                     error: function(err) {
                         Swal.fire('Error!', err.responseText || 'Unexpected error', 'error');
-                        $('#NEW_MEDIUM_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                        $('#NEW_LEVEL_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
 
                     }
                 });

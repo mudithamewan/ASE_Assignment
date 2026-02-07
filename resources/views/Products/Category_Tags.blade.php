@@ -80,32 +80,71 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                                <h4 class="mb-sm-0 font-size-18">Grades Manager</h4>
-                                <button type="button" class="btn btn-primary waves-effect btn-label waves-light" data-bs-toggle="modal" data-bs-target="#add_new_grade_modal">
-                                    <i class="bx bx-plus label-icon"></i> NEW GRADE
+                                <h4 class="mb-sm-0 font-size-18">Tags Manager</h4>
+
+                                <button type="button" class="btn btn-primary waves-effect btn-label waves-light" data-bs-toggle="modal" data-bs-target="#add_new_tag_modal">
+                                    <i class="bx bx-plus label-icon"></i> NEW TAG
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Grades Table -->
-                    <div class="card">
-                        <div class="card-header bg-transparent border-bottom d-flex justify-content-between">
-                            <h5 class="card-title mt-2 text-primary">GRADE DETAILS</h5>
-                            <form action="{{url('/')}}/get_grade_result_table" method="post">
-                                @csrf
-                                <input type="hidden" name="DOWNLOAD" value="YES">
-                                <button type="submit" class="btn btn-success btn-sm">
-                                    <i class="bx bx-download font-size-16 align-middle me-2"></i> Download
-                                </button>
-                            </form>
+                    <!-- Add new tag modal -->
+                    <div class="modal fade" id="add_new_tag_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">ADD NEW TAG</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="NEW_TAG_CREATE_FORM">
+                                        @csrf
+                                        <div class="row">
+                                            <div class="col-lg-6 mt-2">
+                                                <label>TAG <span class="text-danger">*</span></label>
+                                                <input type="text" name="NAME" id="NAME" class="form-control" required>
+                                            </div>
+                                            <div class="col-lg-3 mt-2">
+                                                <div id="NEW_TAG_CREATE_FORM_BTN" style="margin-top: 27px;">
+                                                    <button class="btn btn-primary w-100" type="submit">SAVE</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="card mt-3">
+                        <div class="card-header bg-transparent border-bottom">
+                            <div class="d-flex flex-wrap align-items-start">
+                                <div class="me-2">
+                                    <h5 class="card-title mt-2 text-primary">TAG DETAILS</h5>
+                                </div>
+                                <div class="ms-auto">
+                                    <form action="{{url('/')}}/get_tag_result_table" method="post">
+                                        @csrf
+                                        <input type="hidden" name="DOWNLOAD" value="YES">
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            <i class="bx bx-download font-size-16 align-middle me-2"></i> Download
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="card-body">
                             <div class="table-responsive">
                                 <table id="result_table" class="table table-sm">
                                     <thead>
                                         <tr>
-                                            <th style="white-space: nowrap;">GRADE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
+                                            <th style="white-space: nowrap;">TAG <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">CREATED DATE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">CREATED BY <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
                                             <th style="white-space: nowrap;">UPDATED DATE <span class="filter-icon"><i class="bx bx-filter"></i></span></th>
@@ -126,48 +165,20 @@
         </div>
     </div>
 
-    <!-- Add Grade Modal -->
-    <div class="modal fade" id="add_new_grade_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <!-- Edit tag modal -->
+    <div class="modal fade" id="edit_tag_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">ADD NEW GRADE</h5>
+                    <h5 class="modal-title">EDIT TAG DETAILS</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <form id="NEW_GRADE_CREATE_FORM">
-                        @csrf
-                        <div class="row">
-                            <div class="col-lg-6 mt-2">
-                                <label>GRADE <span class="text-danger">*</span></label>
-                                <input type="text" name="NAME" id="NAME" class="form-control" required>
-                            </div>
-                            <div class="col-lg-3 mt-2">
-                                <div id="NEW_GRADE_CREATE_FORM_BTN" style="margin-top: 27px;">
-                                    <button class="btn btn-primary w-100" type="submit">SAVE</button>
-                                </div>
-
-                            </div>
-                        </div>
-                    </form>
+                    <div id="LOAD_EDIT_TAG_VIEW"></div>
                 </div>
-                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Edit Grade Modal -->
-    <div class="modal fade" id="edit_grade_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">EDIT GRADE DETAILS</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
                 </div>
-                <div class="modal-body">
-                    <div id="LOAD_EDIT_GRADE_VIEW"></div>
-                </div>
-                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button></div>
             </div>
         </div>
     </div>
@@ -187,14 +198,22 @@
             }
 
             var table = $('#result_table').DataTable({
+                serverSide: false,
                 processing: true,
-                serverSide: false, // load all data at once
+                orderCellsTop: true,
+                columnDefs: [{
+                    orderable: true,
+                    targets: "_all"
+                }],
+                language: {
+                    processing: '<i class="bx bx-loader bx-spin h1 align-middle me-2 text-primary"></i>'
+                },
                 ajax: {
                     type: "POST",
                     headers: {
                         'X-CSRF-TOKEN': "{{csrf_token()}}"
                     },
-                    url: "{{url('/')}}/get_grade_result_table",
+                    url: "{{url('/')}}/get_tag_result_table",
                     data: {
                         DOWNLOAD: 'NO'
                     },
@@ -202,11 +221,11 @@
                 },
                 order: [],
                 columns: [{
-                        data: 'mg_name',
+                        data: 'mt_name',
                         render: renderNA
                     },
                     {
-                        data: 'mg_inserted_date',
+                        data: 'mt_inserted_date',
                         render: renderNA
                     },
                     {
@@ -214,7 +233,7 @@
                         render: renderNA
                     },
                     {
-                        data: 'mg_updated_date',
+                        data: 'mt_updated_date',
                         render: renderNA
                     },
                     {
@@ -222,38 +241,38 @@
                         render: renderNA
                     },
                     {
-                        data: 'mg_is_active',
+                        data: 'mt_is_active',
                         render: d => d == '1' ?
                             '<span class="badge badge-pill badge-soft-success font-size-11">Active</span>' : '<span class="badge badge-pill badge-soft-danger font-size-11">In-Active</span>'
                     },
                     {
-                        data: 'mg_id',
+                        data: 'mt_id',
                         render: d => `<button class="btn btn-primary btn-sm"
-                        data-bs-toggle="modal" data-bs-target="#edit_grade_modal"
-                        onclick="ajax_action(
-                            '{{ url('/') }}/load_edit_grade_view',
-                            'LOAD_EDIT_GRADE',
-                            JSON.stringify({ GRADE_ID: ${d} }),
-                            '{{ csrf_token() }}')">EDIT</button>`
+                                data-bs-toggle="modal"
+                                data-bs-target="#edit_tag_modal"
+                                onclick="ajax_action(
+                                    '{{ url('/') }}/load_edit_tag_view',
+                                    'LOAD_EDIT_TAG',
+                                    JSON.stringify({ TAG_ID: ${d} }),
+                                    '{{ csrf_token() }}'
+                                )">EDIT</button>`
                     }
                 ],
                 initComplete: function() {
                     var api = this.api();
 
                     $('#result_table thead th').each(function(i) {
-                        // skip ACTION column (index 4)
+                        // skip ACTION col (index 4)
                         if (i === 4) return;
 
                         var $th = $(this);
                         var dropdown = $('<div class="dropdown-filter"></div>');
 
-                        // Attach dropdown to body (not th) so it won't be clipped
+                        // attach to body so it doesn't get clipped by scroll container
                         $('body').append(dropdown);
 
-                        // Search box
                         var searchBox = $('<input type="text" placeholder="Search...">').appendTo(dropdown);
 
-                        // Select/Deselect
                         var actions = $('<div class="actions"></div>').prependTo(dropdown);
                         $('<button type="button" class="btn btn-sm btn-light">Select All</button>')
                             .appendTo(actions)
@@ -262,12 +281,10 @@
                             .appendTo(actions)
                             .click(() => dropdown.find('input[type="checkbox"]').prop('checked', false).trigger('change'));
 
-                        // Populate all unique values
-                        api.column(i).data().unique().sort().each(function(d) {
+                        api.column(i).data().unique().sort().each(d => {
                             $('<label><input type="checkbox" value="' + d + '"> ' + d + '</label>').appendTo(dropdown);
                         });
 
-                        // Sort buttons
                         var sortBox = $('<div class="sort-options"></div>').appendTo(dropdown);
                         $('<button class="btn btn-sm btn-outline-secondary">Sort Asc</button>')
                             .appendTo(sortBox)
@@ -279,7 +296,7 @@
                             .appendTo(sortBox)
                             .click(() => api.order([]).draw());
 
-                        // Toggle dropdown + position it
+                        // Toggle dropdown + position under filter icon
                         $th.find('.filter-icon').on('click', function(e) {
                             e.stopPropagation();
                             $('.dropdown-filter').not(dropdown).hide();
@@ -292,12 +309,8 @@
                             }).toggle();
                         });
 
-                        // Keep open
-                        dropdown.on('click', function(e) {
-                            e.stopPropagation();
-                        });
+                        dropdown.on('click', e => e.stopPropagation());
 
-                        // Checkbox filtering
                         dropdown.on('change', 'input[type="checkbox"]', function() {
                             var vals = dropdown.find('input:checked').map(function() {
                                 return '^' + $.fn.dataTable.util.escapeRegex(this.value) + '$';
@@ -305,7 +318,6 @@
                             api.column(i).search(vals, true, false).draw();
                         });
 
-                        // Search inside dropdown
                         searchBox.on('keyup', function() {
                             var val = this.value.toLowerCase();
                             dropdown.find('label').each(function() {
@@ -314,7 +326,6 @@
                         });
                     });
 
-                    // Outside click hides dropdown
                     $(document).on('click', () => $('.dropdown-filter').hide());
                 }
             });
@@ -322,7 +333,7 @@
 
         $(document).ready(get_table_data);
 
-        // Ajax for add new grade
+        // Ajax for add new tag
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -330,16 +341,16 @@
                 }
             });
 
-            $('#NEW_GRADE_CREATE_FORM').on('submit', function(e) {
+            $('#NEW_TAG_CREATE_FORM').on('submit', function(e) {
                 e.preventDefault();
 
 
-                $('#NEW_GRADE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" disabled"><i class="bx bx-loader bx-spin"></i> VERIFYING..</button>');
+                $('#NEW_TAG_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" disabled"><i class="bx bx-loader bx-spin"></i> VERIFYING..</button>');
 
                 const formData = $(this).serialize();
 
                 $.ajax({
-                    url: "{{ url('/') }}/save_new_grade",
+                    url: "{{ url('/') }}/save_new_tag",
                     method: "POST",
                     data: formData,
                     dataType: "json",
@@ -349,21 +360,21 @@
                         if (data.success) {
                             Swal.fire('Success!', data.success, 'success').then(() => {
                                 $('#NAME').val('');
-                                document.querySelector('#add_new_grade_modal .btn[data-bs-dismiss="modal"]').click();
+                                document.querySelector('#add_new_tag_modal .btn[data-bs-dismiss="modal"]').click();
                                 get_table_data();
-                                $('#NEW_GRADE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                                $('#NEW_TAG_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                             });
                         } else if (data.error) {
                             Swal.fire('Error!', data.error, 'error');
-                            $('#NEW_GRADE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                            $('#NEW_TAG_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                         } else {
                             Swal.fire('Error!', 'Unexpected response format.', 'error');
-                            $('#NEW_GRADE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                            $('#NEW_TAG_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
                         }
                     },
                     error: function(err) {
                         Swal.fire('Error!', err.responseText || 'Unexpected error', 'error');
-                        $('#NEW_GRADE_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                        $('#NEW_TAG_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
 
                     }
                 });
