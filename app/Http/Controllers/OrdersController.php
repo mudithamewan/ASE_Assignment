@@ -34,11 +34,11 @@ class OrdersController extends Controller
         $OrdersModel = new OrdersModel();
 
         $CUSTOMERS = $UserModel->get_corporate_customer_list();
-        $WAREHOUSES = $OrdersModel->get_order_warehouses();
+        $WAREHOUSE_LIST = $OrdersModel->get_order_warehouses();
 
         return view('Orders/Add_New_Order', [
             'CUSTOMERS' => $CUSTOMERS,
-            'WAREHOUSES' => $WAREHOUSES,
+            'WAREHOUSES' => $WAREHOUSE_LIST,
         ]);
     }
 
