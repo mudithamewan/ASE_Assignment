@@ -213,13 +213,16 @@ class SettingsController extends Controller
     public function Manage_Stock_Locations()
     {
         $SettingsModel = new SettingsModel();
+        $UserModel = new UserModel();
 
         $STOCK_LOCATION_TYPES = $SettingsModel->get_stock_location_types();
         $USERS = $SettingsModel->get_system_users();
+        $ROUTES = $UserModel->get_routes();
 
         return view('Settings/Manage_Stock_Locations', [
             'STOCK_LOCATION_TYPES' => $STOCK_LOCATION_TYPES,
             'USERS' => $USERS,
+            'ROUTES' => $ROUTES,
         ]);
     }
 
@@ -237,9 +240,14 @@ class SettingsController extends Controller
         $TYPE = trim($request->input('TYPE'));
         $VEHICLE_NO = trim($request->input('VEHICLE_NO'));
         $USER_ID = trim($request->input('USER_ID'));
+        $MR_ID = trim($request->input('MR_ID'));
 
         if ($ValidationModel->is_invalid_data($NAME)) {
             $error .= "- Name cannot be empty<br>";
+        }
+
+        if ($ValidationModel->is_invalid_data($MR_ID)) {
+            $error .= "- Route not selected!<br>";
         }
 
         if ($ValidationModel->is_invalid_data($TYPE)) {
@@ -286,6 +294,7 @@ class SettingsController extends Controller
                     'mw_vehicle_no' => $TYPE == 3 ? strtoupper($VEHICLE_NO) : null,
                     'mw_mwt_id' => $TYPE,
                     'mw_is_active' => 1,
+                    'mw_mr_id' => $MR_ID,
                 );
                 $WAREHOUSE_ID = DB::table('master_warehouses')->insertGetId($data1);
 
@@ -350,15 +359,18 @@ class SettingsController extends Controller
             return json_encode(array('error' => $error));
         } else {
             $SettingsModel = new SettingsModel();
+            $UserModel = new UserModel();
             $WAREHOUSE_DETAILS = $SettingsModel->get_stock_location_details_by_id($WAREHOUSE_ID);
             $STOCK_LOCATION_TYPES = $SettingsModel->get_stock_location_types();
             $USERS = $SettingsModel->get_system_users();
+            $ROUTES = $UserModel->get_routes();
 
             $view = (string)view('Settings/Load_Edit_Stock_Location_View', [
                 'WAREHOUSE_ID' => $WAREHOUSE_ID,
                 'WAREHOUSE_DETAILS' => $WAREHOUSE_DETAILS,
                 'STOCK_LOCATION_TYPES' => $STOCK_LOCATION_TYPES,
                 'USERS' => $USERS,
+                'ROUTES' => $ROUTES,
             ]);
             return json_encode(array('result' => $view));
         }
@@ -379,9 +391,13 @@ class SettingsController extends Controller
         $TYPE = trim($request->input('TYPE'));
         $VEHICLE_NO = trim($request->input('VEHICLE_NO'));
         $USER_ID = trim($request->input('USER_ID'));
+        $MR_ID = trim($request->input('MR_ID'));
 
         if ($ValidationModel->is_invalid_data($NAME)) {
             $error .= "- Name cannot be empty<br>";
+        }
+        if ($ValidationModel->is_invalid_data($MR_ID)) {
+            $error .= "- Route not selected<br>";
         }
 
         if ($STATUS == '1' || $STATUS == '0') {
@@ -436,6 +452,7 @@ class SettingsController extends Controller
                     'mw_address' => ucwords($ADDRESS),
                     'mw_vehicle_no' => $TYPE == 3 ? strtoupper($VEHICLE_NO) : null,
                     'mw_mwt_id' => $TYPE,
+                    'mw_mr_id' => $MR_ID,
                 );
                 DB::table('master_warehouses')
                     ->where('mw_id', $MW_ID)

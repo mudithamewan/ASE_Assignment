@@ -130,7 +130,9 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @if(empty(session('USER_O_ID')))
                                     <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#add_customer_modal">ADD CUTOMER</button>
+                                    @endif
                                 </div>
 
                                 <div class="card-body">
@@ -161,6 +163,7 @@
                                             <label>Remark</label>
                                             <textarea id="remark" class="form-control" rows="2"></textarea>
                                         </div>
+                                        @if($DEFULT_WAREHOUSE == false)
                                         <div class="col-xl-6 mt-2">
                                             <label>Outlet</label>
                                             <select name="MW_ID" id="MW_ID" class="form-select">
@@ -170,6 +173,9 @@
                                                 @endforeach
                                             </select>
                                         </div>
+                                        @else
+                                        <input type="hidden" name="MW_ID" id="MW_ID" value="{{$DEFULT_WAREHOUSE->mw_id}}">
+                                        @endif
                                     </div>
 
                                 </div>
@@ -205,11 +211,20 @@
     $(document).ready(function() {
 
         // 👇 Default customer: NO CUSTOMER with id 0
-        let orderCustomers = [{
-            customer_id: 0,
-            customer_name: "NO CUSTOMER",
-            items: []
-        }];
+        <?php if (empty(session('USER_O_ID'))) { ?>
+            let orderCustomers = [{
+                customer_id: 0,
+                customer_name: "NO CUSTOMER",
+                items: []
+            }];
+        <?php } else { ?>
+            let orderCustomers = [{
+                customer_id: <?= session('ORG_INFO')->o_id ?>,
+                customer_name: "<?= session('ORG_INFO')->o_business_name ?>",
+                items: []
+            }];
+        <?php } ?>
+
         let activeCustomerIndex = 0;
 
         // Add customer

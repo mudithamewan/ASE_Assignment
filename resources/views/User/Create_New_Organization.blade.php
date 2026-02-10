@@ -122,6 +122,15 @@
                                                 <label for="">ADDRESS <span class="text-danger">*</span></label>
                                                 <input type="text" name="ADDRESS" id="ADDRESS" class="form-control">
                                             </div>
+                                            <div class="col-lg-4 mt-2">
+                                                <label for="">ROUTE <span class="text-danger">*</span></label>
+                                                <select name="MR_ID" id="MR_ID" class="form-select">
+                                                    <option value="" disabled hidden selected>Choose ...</option>
+                                                    @foreach($ROUTES as $ROUTE)
+                                                    <option value="{{$ROUTE->mr_id}}">{{$ROUTE->mr_name}}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
 
 
 

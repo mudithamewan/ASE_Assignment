@@ -55,7 +55,11 @@
                 </button>
                 <div class="dropdown-menu dropdown-menu-end">
                     @if(in_array("14", session('USER_ACCESS_AREA')))
+                    @if(!empty(session('USER_O_ID')))
+                    <a class="dropdown-item" href="{{url('/')}}/Organization_Profile/{{urlencode(base64_encode(session('USER_O_ID')))}}"><i class="bx bx-user font-size-16 align-middle me-1"></i> <span key="t-profile">Profile</span></a>
+                    @else
                     <a class="dropdown-item" href="{{url('/')}}/User_Profile/{{urlencode(base64_encode(session('USER_ID')))}}"><i class="bx bx-user font-size-16 align-middle me-1"></i> <span key="t-profile">Profile</span></a>
+                    @endif
                     @endif
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item text-danger" href="{{url('/')}}/logout"><i class="bx bx-power-off font-size-16 align-middle me-1 text-danger"></i> <span key="t-logout">Logout</span></a>
