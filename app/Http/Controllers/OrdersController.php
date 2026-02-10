@@ -35,10 +35,12 @@ class OrdersController extends Controller
 
         $CUSTOMERS = $UserModel->get_corporate_customer_list();
         $WAREHOUSES = $OrdersModel->get_order_warehouses();
+        $DEFULT_WAREHOUSE = $OrdersModel->get_order_defult_warehouse(session('USER_O_ID'));
 
         return view('Orders/Add_New_Order', [
             'CUSTOMERS' => $CUSTOMERS,
             'WAREHOUSES' => $WAREHOUSES,
+            'DEFULT_WAREHOUSE' => $DEFULT_WAREHOUSE,
         ]);
     }
 

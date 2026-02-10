@@ -29,15 +29,19 @@ class DashboardController extends Controller
         $DashboardModel = new DashboardModel();
         $StockModel = new StockModel();
 
-        $TODAY_DATA = $DashboardModel->get_collection_data(0, date('Y-m-d'), date('Y-m-d'));
-        $MONTH_DATA = $DashboardModel->get_collection_data(0, date('Y-m-01'), date('Y-m-t'));
-        $WAREHOUSES = $StockModel->get_active_stock_locations();
+        if (!empty(session('USER_O_ID'))) {
+            echo '<script> window.location.assign("' . url('/') . '/Organization_Profile/" + encodeURIComponent(btoa(' . session('USER_O_ID') . ')));</script>';
+        } else {
+            $TODAY_DATA = $DashboardModel->get_collection_data(0, date('Y-m-d'), date('Y-m-d'));
+            $MONTH_DATA = $DashboardModel->get_collection_data(0, date('Y-m-01'), date('Y-m-t'));
+            $WAREHOUSES = $StockModel->get_active_stock_locations();
 
-        return view('Dashboard/Dashboard', [
-            'TODAY_DATA' => $TODAY_DATA,
-            'MONTH_DATA' => $MONTH_DATA,
-            'WAREHOUSES' => $WAREHOUSES,
-        ]);
+            return view('Dashboard/Dashboard', [
+                'TODAY_DATA' => $TODAY_DATA,
+                'MONTH_DATA' => $MONTH_DATA,
+                'WAREHOUSES' => $WAREHOUSES,
+            ]);
+        }
     }
 
     public function Load_Widget(Request $request)

@@ -179,6 +179,15 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="col-lg-4 mt-2">
+                                <label for="">ROUTE <span class="text-danger">*</span></label>
+                                <select name="MR_ID" id="MR_ID" class="form-select">
+                                    <option value="" disabled hidden selected>Choose ...</option>
+                                    @foreach($ROUTES as $ROUTE)
+                                    <option value="{{$ROUTE->mr_id}}">{{$ROUTE->mr_name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                             <div class="col-lg-12 mt-2" id="address_field">
                                 <label>ADDRESS <span class="text-danger">*</span></label>
                                 <textarea name="ADDRESS" id="ADDRESS" class="form-control" rows="4"></textarea>

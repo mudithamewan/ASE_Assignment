@@ -133,7 +133,7 @@ Route::middleware(['check.islog'])->group(function () {
 // Stock Controller
 Route::middleware(['check.islog'])->group(function () {
     Route::get('/Stock_In', [StockController::class, 'Stock_In'])->name('/Stock_In')->middleware('checkAccess:15');
-    Route::get('/product_search', [StockController::class, 'product_search'])->name('/product_search')->middleware('checkAccess:15');
+    Route::get('/product_search', [StockController::class, 'product_search'])->name('/product_search')->middleware('checkAccess:15||22');
     Route::post('/save_stock_in', [StockController::class, 'save_stock_in'])->name('/save_stock_in')->middleware('checkAccess:15');
     Route::post('/save_invoice', [StockController::class, 'save_invoice'])->name('/save_invoice')->middleware('checkAccess:19');
     Route::get('/Stock_In_History', [StockController::class, 'Stock_In_History'])->name('/Stock_In_History')->middleware('checkAccess:18');
@@ -204,7 +204,7 @@ Route::middleware(['check.islog'])->group(function () {
     Route::get('/Manage_Order', [OrdersController::class, 'Manage_Order'])->name('/Manage_Order')->middleware('checkAccess:25');
     Route::post('/get_order_filter_result', [OrdersController::class, 'get_order_filter_result'])->name('/get_order_filter_result')->middleware('checkAccess:25');
     Route::post('/get_order_filter_result_table', [OrdersController::class, 'get_order_filter_result_table'])->name('/get_order_filter_result_table')->middleware('checkAccess:25');
-    Route::get('/Order_View/{OR_ID}', [OrdersController::class, 'Order_View'])->name('/Order_View')->middleware('checkAccess:25');
+    Route::get('/Order_View/{OR_ID}', [OrdersController::class, 'Order_View'])->name('/Order_View')->middleware('checkAccess:25||22');
     Route::post('/order_approve_action', [OrdersController::class, 'order_approve_action'])->name('/order_approve_action')->middleware('checkAccess:26');
     Route::post('/update_order_items', [OrdersController::class, 'update_order_items'])->name('/update_order_items')->middleware('checkAccess:27');
     Route::post('/order_collect_action', [OrdersController::class, 'order_collect_action'])->name('/order_collect_action')->middleware('checkAccess:28');
