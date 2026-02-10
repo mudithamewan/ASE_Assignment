@@ -81,6 +81,18 @@
                    @endif
                </select>
            </div>
+           <div class="col-lg-4 mt-2">
+               <label for="">ROUTE <span class="text-danger">*</span></label>
+               <select name="MR_ID" id="MR_ID" class="form-select" required>
+                   @foreach($ROUTES as $ROUTE)
+                   @if($ROUTE->mr_id == $ORGANIZATION_DETAILS->o_mr_id)
+                   <option value="{{$ROUTE->mr_id}}" selected>{{$ROUTE->mr_name}}</option>
+                   @else
+                   <option value="{{$ROUTE->mr_id}}">{{$ROUTE->mr_name}}</option>
+                   @endif
+                   @endforeach
+               </select>
+           </div>
 
 
 

@@ -137,10 +137,20 @@ class UserModel extends Model
         return  $data;
     }
 
+    public function get_routes()
+    {
+        $data = DB::table('master_routes')
+            ->where('mr_status', 1)
+            ->get();
+
+        return  $data;
+    }
+
     public function get_organization_data($ORG_ID)
     {
         $data = DB::table('organizations')
-            ->where('o_id', $ORG_ID)
+            ->join('master_routes', 'master_routes.mr_id', '=', 'organizations.o_mr_id')
+            ->where('organizations.o_id', $ORG_ID)
             ->first();
 
         return  $data;

@@ -102,9 +102,14 @@ class AuthenticationController extends Controller
                 $request->session()->put('USER_CONTACT', $USER_INFO->su_contact_number);
                 $request->session()->put('USER_ADDRESS', $USER_INFO->su_address_line_01 . " " . $USER_INFO->su_address_line_02 . " " . $USER_INFO->su_address_line_03);
                 $request->session()->put('IMAGE_PATH', $imagePath);
+                $request->session()->put('ROLE', $USER_ROLE[0]->sr_id);
                 $request->session()->put('USER_ACCESS_AREA', $USER_ACCESS_AREA);
                 $request->session()->put('USER_ACCESS_HEADERS', $USER_ACCESS_HEADERS);
-                $request->session()->put('USER_ROLE', $USER_ROLE[0]->sr_name);
+                $request->session()->put('USER_O_ID', $USER_INFO->su_o_id);
+
+                $UserModel = new UserModel();
+                $ORG_INFO = $UserModel->get_organization_data($USER_INFO->su_o_id);
+                $request->session()->put('ORG_INFO', $ORG_INFO);
 
                 $data = array(
                     'ull_status' => 1,

@@ -3,6 +3,27 @@
 
 <head>
     @include('Layout/head')
+    <style>
+        .section-title-wrapper {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 2px;
+            background-color: #ccc;
+        }
+
+        .section-title {
+            margin: 0 10px;
+            white-space: nowrap;
+            /* font-weight: 600; */
+            /* font-size: 1rem; */
+        }
+    </style>
 </head>
 
 <body data-sidebar="dark">
@@ -65,6 +86,140 @@
                         </div>
                     </div>
 
+
+                    <div class="modal fade" id="convert_to_customer_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="staticBackdropLabel">CONVERT TO CUSTOMER</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="NEW_USER_CREATE_FORM">
+                                        @csrf
+                                        <input type="hidden" name="NIC" id="NIC" value="" class="form-control">
+                                        <input type="hidden" name="GENDER" id="GENDER" value="" class="form-control">
+                                        <input type="hidden" name="ROLE_ID" id="ROLE_ID" value="3" class="form-control">
+                                        <input type="hidden" name="O_ID" id="O_ID" value="{{$ORGANIZATION_DETAILS->o_id}}" class="form-control">
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="section-title-wrapper">
+                                                    <div class="section-line"></div>
+                                                    <div class="section-title">PERSONAL INFORMATION</div>
+                                                    <div class="section-line"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 mt-2">
+                                                <label for="">NAME <span class="text-danger">*</span></label>
+                                                <input type="text" readonly name="NAME" id="NAME" value="{{$ORGANIZATION_DETAILS->o_business_name}}" class="form-control" required>
+                                            </div>
+                                            <div class="col-lg-6 mt-2">
+                                                <label for="">CONTACT NUMBER <span class="text-danger">*</span></label>
+                                                <input type="text" readonly name="CONTACT_NUMBER" id="CONTACT_NUMBER" value="{{$ORGANIZATION_DETAILS->o_contact}}" class="form-control" required>
+                                            </div>
+                                            <div class="col-lg-12 mt-2">
+                                                <label for="">EMAIL <span class="text-danger">*</span></label>
+                                                <input type="text" readonly name="EMAIL" id="EMAIL" value="{{$ORGANIZATION_DETAILS->o_email}}" class="form-control" required>
+                                            </div>
+                                            <div class="col-lg-12 mt-2">
+                                                <label for="">ADDRESS <span class="text-danger">*</span></label>
+                                                <input type="text" readonly name="ADDRESS_LINE_01" id="ADDRESS_LINE_01" value="{{$ORGANIZATION_DETAILS->o_address}}" class="form-control" required>
+                                            </div>
+
+                                            <div class="col-lg-12">
+                                                <div class="section-title-wrapper mt-5">
+                                                    <div class="section-line"></div>
+                                                    <div class="section-title">AUTHENTICATION</div>
+                                                    <div class="section-line"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 mt-2">
+                                                <label for="">PASSWORD</label>
+                                                <input type="password" name="PASSWORD" id="PASSWORD" class="form-control" required>
+                                            </div>
+                                            <div class="col-lg-6 mt-2">
+                                                <label for="">CONFIRM PASSWORD</label>
+                                                <input type="password" name="CONFIRM_PASSWORD" id="CONFIRM_PASSWORD" class="form-control" required>
+                                            </div>
+
+
+                                            <div class="col-lg-3 mt-5">
+                                                <div id="NEW_USER_CREATE_FORM_BTN">
+                                                    <button class="btn btn-primary w-100" type="submit">SAVE</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                        $(document).ready(function() {
+                            $.ajaxSetup({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                }
+                            });
+
+                            $('#NEW_USER_CREATE_FORM').on('submit', function(e) {
+                                e.preventDefault();
+                                $('#NEW_USER_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" disabled><i class="bx bx-loader bx-spin font-size-16 align-middle me-2"></i> VERIFYING..</button>');
+
+                                e.preventDefault();
+                                var formData = new FormData(this);
+
+                                $.ajax({
+                                    url: "{{url('/')}}/save_user",
+                                    type: "POST",
+                                    data: formData,
+                                    processData: false, // don’t convert to query string
+                                    contentType: false, // let browser set boundary
+                                    dataType: 'json',
+                                    success: function(data) {
+
+                                        if (data.success) {
+                                            Swal.fire(
+                                                'Success!',
+                                                data.success,
+                                                'success'
+                                            ).then((result) => {
+                                                if (result.isConfirmed) {
+                                                    location.reload();
+                                                } else {
+                                                    location.reload();
+                                                }
+                                            });
+                                        }
+
+                                        if (data.error) {
+                                            Swal.fire(
+                                                'Error!',
+                                                data.error,
+                                                'error'
+                                            );
+                                            $('#NEW_USER_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                                        }
+                                    },
+                                    error: function(error) {
+                                        Swal.fire(
+                                            'Error!',
+                                            error,
+                                            'error'
+                                        );
+                                        $('#NEW_USER_CREATE_FORM_BTN').html('<button class="btn btn-primary w-100" type="submit">SAVE</button>');
+                                    }
+                                });
+                            });
+                        });
+                    </script>
+
                     <script>
                         $(document).ready(function() {
                             $.ajaxSetup({
@@ -119,7 +274,7 @@
                             <div class="page-title-box d-sm-flex align-items-center justify-content-between">
                                 <h4 class="mb-sm-0 font-size-18">ORGANIZATION PROFILE</h4>
                                 <p class="">
-                                    @if(in_array("11", session('USER_ACCESS_AREA')))
+                                    @if(in_array("11", session('USER_ACCESS_AREA')) && empty(session('USER_O_ID')))
                                     @php $data_arr = json_encode(array('ORG_ID'=>$ORG_ID)); @endphp
                                     <button type="button" class="btn btn-primary waves-effect btn-label waves-light" data-bs-toggle="modal" data-bs-target="#profile_edit_modal" onclick="ajax_action('<?= url('/') ?>/load_edit_org_profile_view','LOAD_EDIT_PROFILE','{{$data_arr}}','{{csrf_token()}}')"><i class="bx bxs-edit label-icon"></i>
                                         EDIT
@@ -128,6 +283,13 @@
                                         UPLOAD DOCUMENT
                                     </button>
                                     @endif
+
+                                    @if(in_array("45", session('USER_ACCESS_AREA')) && session('USER_O_ID') != 1)
+                                    <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#convert_to_customer_modal">
+                                        CONVERT TO CUSTOMER
+                                    </button>
+                                    @endif
+
                                 </p>
                             </div>
                         </div>
@@ -211,6 +373,11 @@
                                                 <th>ACCOUNT NO.</th>
                                                 <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
                                                 <td>{{$ORGANIZATION_DETAILS->o_account_number}}</td>
+                                            </tr>
+                                            <tr>
+                                                <th>ROUTE</th>
+                                                <td><i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></td>
+                                                <td>{{$ORGANIZATION_DETAILS->mr_name}}</td>
                                             </tr>
                                         </table>
 

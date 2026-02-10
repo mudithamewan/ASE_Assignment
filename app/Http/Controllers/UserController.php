@@ -50,6 +50,7 @@ class UserController extends Controller
         $is_set_password_2 = false;
         $is_set_email = false;
 
+        $O_ID = trim($request->input('O_ID'));
         $NAME = trim($request->input('NAME'));
         $NIC = trim($request->input('NIC'));
         $GENDER = trim($request->input('GENDER'));
@@ -67,7 +68,7 @@ class UserController extends Controller
         } else if ($ValidationModel->is_invalid_sl_contact($CONTACT_NUMBER)) {
             $error .= "- Invalid Contact Number<br>";
         }
-        if ($ValidationModel->is_invalid_data($GENDER)) {
+        if ($ValidationModel->is_invalid_data($GENDER) && empty($O_ID)) {
             $error .= "- Gender cannot be empty<br>";
         }
         if ($ValidationModel->is_invalid_data($ADDRESS_LINE_01)) {
@@ -127,6 +128,7 @@ class UserController extends Controller
         } else {
             $CommonModel = new CommonModel();
 
+            $O_ID = trim($request->input('O_ID'));
             $NAME = trim($request->input('NAME'));
             $NIC = trim($request->input('NIC'));
             $CONTACT_NUMBER = trim($request->input('CONTACT_NUMBER'));
@@ -154,7 +156,8 @@ class UserController extends Controller
                     'su_address_line_01' => ucwords($ADDRESS_LINE_01),
                     'su_address_line_02' => ucwords($ADDRESS_LINE_02),
                     'su_address_line_03' => ucwords($ADDRESS_LINE_03),
-                    'su_is_active' => 1
+                    'su_is_active' => 1,
+                    'su_o_id' => $O_ID
                 );
                 $USER_ID = DB::table('system_users')->insertGetId($data1);
 
@@ -516,10 +519,12 @@ class UserController extends Controller
 
         $ORGANIZATION_TYPE = $UserModel->get_active_organization_type();
         $BUSINESS_TYPE = $UserModel->get_business_types();
+        $ROUTES = $UserModel->get_routes();
 
         return view('User/Create_New_Organization', [
             'ORGANIZATION_TYPE' => $ORGANIZATION_TYPE,
             'BUSINESS_TYPE' => $BUSINESS_TYPE,
+            'ROUTES' => $ROUTES,
         ]);
     }
 
@@ -542,6 +547,7 @@ class UserController extends Controller
         $BRANCH_CODE = trim($request->input('BRANCH_CODE'));
         $ACCOUNT_NUMBER = trim($request->input('ACCOUNT_NUMBER'));
         $TYPES = $request->input('TYPES');
+        $MR_ID = $request->input('MR_ID');
 
         if ($ValidationModel->is_invalid_data($NAME)) {
             $error .= "- Name cannot be empty<br>";
@@ -561,9 +567,12 @@ class UserController extends Controller
         if ($ValidationModel->is_invalid_data($ADDRESS)) {
             $error .= "- Address cannot be empty<br>";
         }
+        if ($ValidationModel->is_invalid_data($BUSINESS_NAME)) {
+            $error .= "- Business Name cannot be empty<br>";
+        }
 
-        if ($ValidationModel->is_invalid_data($BUSINESS_TYPE)) {
-            $error .= "- Business Type cannot be empty<br>";
+        if ($ValidationModel->is_invalid_data($MR_ID)) {
+            $error .= "- Route not selected!<br>";
         }
         if (empty($TYPES)) {
             $error .= "- Tags cannot be empty<br>";
@@ -631,6 +640,7 @@ class UserController extends Controller
             $BRANCH_CODE = trim($request->input('BRANCH_CODE'));
             $ACCOUNT_NUMBER = trim($request->input('ACCOUNT_NUMBER'));
             $TYPES = $request->input('TYPES');
+            $MR_ID = $request->input('MR_ID');
 
             DB::beginTransaction();
             try {
@@ -652,6 +662,8 @@ class UserController extends Controller
                     'o_bank_code' => $BANK_CODE,
                     'o_bank_branch_code' => $BRANCH_CODE,
                     'o_account_number' => $ACCOUNT_NUMBER,
+                    'o_credit_allow' => 1,
+                    'o_mr_id' => $MR_ID,
                 );
                 $ORG_ID = DB::table('organizations')->insertGetId($data1);
 
@@ -735,6 +747,7 @@ class UserController extends Controller
 
         $ORGANIZATION_TYPE = $UserModel->get_active_organization_type();
         $BUSINESS_TYPE = $UserModel->get_business_types();
+        $ROUTES = $UserModel->get_routes();
 
         $ORGANIZATION_TYPE_IDS = array();
         foreach ($ORGANIZATION_TYPE_DETAILS as $DATA) {
@@ -749,6 +762,7 @@ class UserController extends Controller
             'ORGANIZATION_TYPE' => $ORGANIZATION_TYPE,
             'BUSINESS_TYPE' => $BUSINESS_TYPE,
             'ORGANIZATION_TYPE_IDS' => $ORGANIZATION_TYPE_IDS,
+            'ROUTES' => $ROUTES,
         ]);
         return json_encode(array('result' => $view));
     }
@@ -778,6 +792,7 @@ class UserController extends Controller
                 $ACCOUNT_NUMBER = trim($request->input('ACCOUNT_NUMBER'));
                 $TYPES = $request->input('TYPES');
                 $ACTIVE_STATUS = trim($request->input('ACTIVE_STATUS'));
+                $MR_ID = $request->input('MR_ID');
 
                 $data1 = array(
                     'o_status' => 1,
@@ -797,6 +812,7 @@ class UserController extends Controller
                     'o_bank_code' => $BANK_CODE,
                     'o_bank_branch_code' => $BRANCH_CODE,
                     'o_account_number' => $ACCOUNT_NUMBER,
+                    'o_mr_id' => $MR_ID,
                 );
                 DB::table('organizations')
                     ->where('o_id', $ORG_ID)

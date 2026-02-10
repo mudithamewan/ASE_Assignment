@@ -59,6 +59,7 @@
                         <div class="card-body">
                             <form id="NEW_USER_CREATE_FORM">
                                 @csrf
+                                <input type="hidden" name="O_ID" id="O_ID" value="">
 
                                 <div class="row">
                                     <div class="col-lg-12">

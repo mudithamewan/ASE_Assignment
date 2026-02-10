@@ -387,4 +387,23 @@ class OrdersModel extends Model
 
         return $data;
     }
+
+    public function get_order_defult_warehouse($OR_ID)
+    {
+        $UserModel = new UserModel();
+        $ORG_INFO = $UserModel->get_organization_data($OR_ID);
+
+        if ($ORG_INFO == true) {
+            $data = DB::table('master_warehouses')
+                ->select('*')
+                ->join('master_warehouse_types', 'master_warehouse_types.mwt_id', '=', 'master_warehouses.mw_mwt_id')
+                ->where('master_warehouses.mw_status', 1)
+                ->where('master_warehouse_types.mwt_id',  3)
+                ->where('master_warehouses.mw_mr_id', $ORG_INFO->o_mr_id)
+                ->first();
+
+            return $data;
+        }
+        return false;
+    }
 }

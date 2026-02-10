@@ -232,6 +232,24 @@
 
                                 </div>
                             </div>
+
+
+                            @if($ORDER->os_id == 4)
+                            <div class="card">
+                                <div class="card-header bg-transparent border-bottom">
+                                    <div class="d-flex flex-wrap align-items-start">
+                                        <div class="me-2">
+                                            <h5 class="card-title mt-1 mb-0 text-primary">TRACK YOU ORDER</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63371.81536310603!2d79.81500597624834!3d6.921836877865391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae253d10f7a7003%3A0x320b2e4d32d3838d!2sColombo!5e0!3m2!1sen!2slk!4v1770701237203!5m2!1sen!2slk" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                            </div>
+                            @endif
+
+
                         </div>
 
                         <div class="col-xl-9">
